@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menu</title>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+<script>
+/* =====================================================
+   HNA KATBDEL KOLCHI L'KOL RESTAURANT  (ghir had l'bloc)
+   ===================================================== */
+const CAFE = {
+  name: "Dar Lmdina",
+  tagline_ar: "مطعم ومقهى · مرحبا بكم",
+  tagline_fr: "Restaurant & Café · Bienvenue",
+  tagline_en: "Restaurant & Café · Welcome",
+  phone: "",                    // numero dyal l'mahal (khlih "" ila ma bghawch)
+  whatsapp: "",                 // b 212 bla 0, b7al "212600000000"
+  address: "Médina",
+  hours: "08:00 - 23:00",
+  wifi: "",                     // mot de passe wifi, wla ""
+  color: "#b5462a",             // l'lon dyal l'mahal
+  currency: "DH"
+};
+
+/* Kol produit:
+   ar / fr / en  = smiya     d_ar / d_fr / d_en = description (optionnel)
+   price         = thaman    model = fichier 3D .glb (optionnel) -> kayban bouton 3D
+   Les modèles 3D dyal daba ghir TEST (Khronos samples). Bdelhom b dyalek: model: "tajine.glb" */
+const M3D = "https://cdn.jsdelivr.net/gh/KhronosGroup/glTF-Sample-Assets@main/Models/";
+
+const MENU = [
+  { cat_ar: "الأطباق المميزة", cat_fr: "Nos spécialités", cat_en: "Specialties", icon: "⭐", items: [
+    { ar: "حوت مشوي", fr: "Poisson grillé", en: "Grilled fish", price: 85,
+      d_ar: "حوت طري مع خضرة وشرمولة", d_fr: "Poisson frais, légumes et chermoula", d_en: "Fresh fish with vegetables and chermoula",
+      model: M3D + "BarramundiFish/glTF-Binary/BarramundiFish.glb" },
+    { ar: "صحن الزيتون", fr: "Assiette d'olives", en: "Olive plate", price: 15,
+      d_ar: "زيتون بلدي معسل", d_fr: "Olives marinées maison", d_en: "House-marinated olives",
+      model: "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/IridescentDishWithOlives/glTF-Binary/IridescentDishWithOlives.glb" },
+    { ar: "عصير الأفوكا", fr: "Jus d'avocat", en: "Avocado smoothie", price: 22,
+      d_ar: "بالفواكه الجافة", d_fr: "Aux fruits secs", d_en: "With dried fruits",
+      model: M3D + "Avocado/glTF-Binary/Avocado.glb" },
+  ]},
+  { cat_ar: "طواجن", cat_fr: "Tajines", cat_en: "Tagines", icon: "🍲", items: [
+    { ar: "طاجين الدجاج بالبرقوق", fr: "Tajine poulet aux pruneaux", en: "Chicken tagine with prunes", price: 65 },
+    { ar: "طاجين اللحم بالبرقوق واللوز", fr: "Tajine viande, pruneaux et amandes", en: "Beef tagine, prunes and almonds", price: 80 },
+    { ar: "طاجين الكفتة بالبيض", fr: "Tajine kefta aux œufs", en: "Kefta meatball tagine with eggs", price: 55 },
+    { ar: "طاجين الخضرة", fr: "Tajine de légumes", en: "Vegetable tagine", price: 45 },
+    { ar: "طاجين الحوت", fr: "Tajine de poisson", en: "Fish tagine", price: 75 },
+  ]},
+  { cat_ar: "كسكسو وأطباق تقليدية", cat_fr: "Couscous & plats traditionnels", cat_en: "Couscous & traditional", icon: "🥘", items: [
+    { ar: "كسكسو بسبع خضاري", fr: "Couscous aux 7 légumes", en: "Couscous with 7 vegetables", price: 60, d_ar: "كل نهار جمعة", d_fr: "Chaque vendredi", d_en: "Every Friday" },
+    { ar: "كسكسو التفاية", fr: "Couscous tfaya", en: "Couscous tfaya", price: 75, d_ar: "بالبصلة والزبيب", d_fr: "Oignons caramélisés et raisins secs", d_en: "Caramelized onions and raisins" },
+    { ar: "بسطيلة الدجاج", fr: "Pastilla au poulet", en: "Chicken pastilla", price: 70 },
+    { ar: "رفيسة", fr: "Rfissa", en: "Rfissa", price: 65, d_ar: "بالدجاج البلدي والعدس", d_fr: "Poulet beldi et lentilles", d_en: "Free-range chicken and lentils" },
+    { ar: "طنجية مراكشية", fr: "Tanjia marrakchia", en: "Marrakech tanjia", price: 90 },
+  ]},
+  { cat_ar: "شوربات ومقبلات", cat_fr: "Soupes & entrées", cat_en: "Soups & starters", icon: "🥗", items: [
+    { ar: "حريرة", fr: "Harira", en: "Harira soup", price: 12, d_ar: "مع التمر والشباكية", d_fr: "Avec dattes et chebakia", d_en: "With dates and chebakia" },
+    { ar: "بيصارة", fr: "Bissara", en: "Bissara (fava bean soup)", price: 10 },
+    { ar: "سلاطة مغربية", fr: "Salade marocaine", en: "Moroccan salad", price: 20 },
+    { ar: "زعلوك", fr: "Zaalouk", en: "Zaalouk (eggplant dip)", price: 18 },
+    { ar: "بريوات", fr: "Briouates", en: "Briouats", price: 25, d_ar: "6 حبات، كفتة ولا حوت", d_fr: "6 pièces, viande ou poisson", d_en: "6 pieces, meat or fish" },
+  ]},
+  { cat_ar: "مشويات", cat_fr: "Grillades", cat_en: "Grill", icon: "🔥", items: [
+    { ar: "بروشيت اللحم", fr: "Brochettes de viande", en: "Beef skewers", price: 60 },
+    { ar: "بروشيت الدجاج", fr: "Brochettes de poulet", en: "Chicken skewers", price: 50 },
+    { ar: "كفتة مشوية", fr: "Kefta grillée", en: "Grilled kefta", price: 50 },
+    { ar: "مشوي مشكل (جوج د الناس)", fr: "Grillade mixte (2 pers.)", en: "Mixed grill (for 2)", price: 140 },
+  ]},
+  { cat_ar: "سندويتشات", cat_fr: "Sandwichs", cat_en: "Sandwiches", icon: "🥪", items: [
+    { ar: "سندويتش كفتة", fr: "Sandwich kefta", en: "Kefta sandwich", price: 25 },
+    { ar: "سندويتش دجاج", fr: "Sandwich poulet", en: "Chicken sandwich", price: 22 },
+    { ar: "طاكوس", fr: "Tacos", en: "Tacos", price: 35, d_ar: "مع فريت", d_fr: "Avec frites", d_en: "With fries" },
+    { ar: "بانيني", fr: "Panini", en: "Panini", price: 25 },
+  ]},
+  { cat_ar: "فطور", cat_fr: "Petit-déjeuner", cat_en: "Breakfast", icon: "🥞", items: [
+    { ar: "فطور مغربي", fr: "Petit-déj marocain", en: "Moroccan breakfast", price: 35, d_ar: "مسمن، بغرير، زبدة، عسل، أملو، أتاي", d_fr: "Msemen, baghrir, beurre, miel, amlou, thé", d_en: "Msemen, baghrir, butter, honey, amlou, tea" },
+    { ar: "فطور بلدي", fr: "Petit-déj beldi", en: "Beldi breakfast", price: 40, d_ar: "بيض بلدي، زيتون، جبن، خبز، أتاي", d_fr: "Œufs beldi, olives, fromage, pain, thé", d_en: "Free-range eggs, olives, cheese, bread, tea" },
+    { ar: "مسمن بالعسل", fr: "Msemen au miel", en: "Msemen with honey", price: 10 },
+    { ar: "حرشة", fr: "Harcha", en: "Harcha", price: 8 },
+  ]},
+  { cat_ar: "قهوة وأتاي", cat_fr: "Cafés & thés", cat_en: "Coffee & tea", icon: "☕", items: [
+    { ar: "قهوة كحلة", fr: "Café noir", en: "Black coffee", price: 10 },
+    { ar: "قهوة نص نص", fr: "Café nss-nss", en: "Half coffee, half milk", price: 12 },
+    { ar: "كابوتشينو", fr: "Cappuccino", en: "Cappuccino", price: 18 },
+    { ar: "أتاي بالنعناع (كاس)", fr: "Thé à la menthe (verre)", en: "Mint tea (glass)", price: 10 },
+    { ar: "أتاي بالنعناع (براد)", fr: "Thé à la menthe (théière)", en: "Mint tea (pot)", price: 25 },
+  ]},
+  { cat_ar: "مشروبات وعصير", cat_fr: "Boissons & jus", cat_en: "Drinks & juices", icon: "🥤", items: [
+    { ar: "عصير الليمون", fr: "Jus d'orange", en: "Orange juice", price: 15 },
+    { ar: "بانشي", fr: "Panaché", en: "Mixed fruit smoothie", price: 22 },
+    { ar: "ما معدني", fr: "Eau minérale", en: "Mineral water", price: 8,
+      model: M3D + "WaterBottle/glTF-Binary/WaterBottle.glb" },
+    { ar: "مشروبات غازية", fr: "Sodas", en: "Soft drinks", price: 12 },
+  ]},
+  { cat_ar: "حلويات", cat_fr: "Desserts", cat_en: "Desserts", icon: "🍰", items: [
+    { ar: "حلويات مغربية (صحن)", fr: "Pâtisseries marocaines", en: "Moroccan pastries", price: 30 },
+    { ar: "سفة", fr: "Seffa", en: "Seffa (sweet vermicelli)", price: 35 },
+    { ar: "كريب بالشوكولا", fr: "Crêpe chocolat", en: "Chocolate crêpe", price: 20 },
+    { ar: "سلاطة الفواكه", fr: "Salade de fruits", en: "Fruit salad", price: 20 },
+  ]},
+];
+/* ===================== nhayt l'bloc ===================== */
+</script>
+<style>
+:root{
+  --brand:#b5462a;
+  --bg:#faf6f0; --card:#ffffff; --text:#2a2420; --muted:#7a6f66; --line:#ece4d9;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#17130f; --card:#221c17; --text:#f3ece4; --muted:#a89c90; --line:#352c25; }
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Segoe UI",Tahoma,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;-webkit-tap-highlight-color:transparent}
+body.lock{overflow:hidden}
+.wrap{max-width:560px;margin:0 auto}
+header{background:var(--brand);color:#fff;padding:28px 16px 22px;text-align:center;position:relative;overflow:hidden}
+header::before{
+  content:"";position:absolute;inset:0;opacity:.13;
+  background-image:
+    radial-gradient(circle at 50% 50%, transparent 9px, #fff 10px, transparent 11px),
+    linear-gradient(45deg, transparent 46%, #fff 47%, #fff 53%, transparent 54%),
+    linear-gradient(-45deg, transparent 46%, #fff 47%, #fff 53%, transparent 54%);
+  background-size:36px 36px;
+}
+header>*{position:relative}
+.logo{width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:30px;margin:0 auto 10px;border:2px solid rgba(255,255,255,.5)}
+h1{font-size:26px;letter-spacing:.3px}
+.tag{opacity:.9;font-size:15px}
+.lang{position:absolute;top:12px;inset-inline-end:12px;display:flex;gap:4px}
+.lang button{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.45);border-radius:16px;padding:4px 10px;font-size:13px;cursor:pointer;font-weight:600}
+.lang button.on{background:#fff;color:var(--brand)}
+.info{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px;font-size:13px}
+.info span{background:rgba(0,0,0,.18);padding:4px 10px;border-radius:14px}
+.hint{margin:14px 16px 0;padding:10px 14px;border-radius:12px;background:var(--card);border:1px dashed var(--brand);font-size:14px;display:flex;gap:10px;align-items:center}
+.hint b{color:var(--brand)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:8px;overflow-x:auto;padding:10px 16px;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:none;text-decoration:none;color:var(--text);background:var(--card);border:1px solid var(--line);padding:7px 14px;border-radius:20px;font-size:14px;white-space:nowrap}
+nav a.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.search{padding:12px 16px 0}
+.search input{width:100%;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:15px;outline:none}
+.search input:focus{border-color:var(--brand)}
+section{padding:18px 16px 4px;scroll-margin-top:60px}
+h2{font-size:19px;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:start;font:inherit;color:inherit}
+button.item{cursor:pointer;border-color:color-mix(in srgb, var(--brand) 45%, var(--line))}
+button.item:active{transform:scale(.99)}
+.item .n{font-weight:600;font-size:16px}
+.item .d{color:var(--muted);font-size:13px}
+.b3d{display:inline-block;margin-top:5px;font-size:12px;font-weight:700;color:#fff;background:var(--brand);padding:2px 9px;border-radius:10px}
+.price{flex:none;font-weight:700;color:var(--brand);font-size:16px;white-space:nowrap}
+@media (prefers-color-scheme: dark){ .price{filter:brightness(1.5)} }
+.empty{text-align:center;color:var(--muted);padding:30px 16px;display:none}
+footer{text-align:center;padding:24px 16px 40px;color:var(--muted);font-size:13px}
+.actions{display:flex;gap:10px;justify-content:center;margin-bottom:14px}
+.actions a{text-decoration:none;color:#fff;background:var(--brand);padding:10px 18px;border-radius:12px;font-weight:600;font-size:14px}
+.actions a.wa{background:#25a35a}
+
+/* ---- fenêtre 3D ---- */
+.modal{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.55);display:none;align-items:flex-end;justify-content:center}
+.modal.open{display:flex}
+.sheet{background:var(--bg);width:100%;max-width:560px;border-radius:22px 22px 0 0;overflow:hidden;animation:up .25s ease}
+@keyframes up{from{transform:translateY(40px);opacity:.4}}
+.viewer{position:relative;height:min(58vh,420px);background:radial-gradient(circle at 50% 40%, #fff, #e9e1d6)}
+@media (prefers-color-scheme: dark){ .viewer{background:radial-gradient(circle at 50% 40%, #3a3129, #1d1813)} }
+model-viewer{width:100%;height:100%;--poster-color:transparent}
+.close{position:absolute;top:12px;inset-inline-end:12px;z-index:3;width:38px;height:38px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:20px;cursor:pointer}
+.arbtn{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);border:0;background:var(--brand);color:#fff;font-size:16px;font-weight:700;padding:13px 22px;border-radius:30px;box-shadow:0 6px 18px rgba(0,0,0,.25);cursor:pointer;white-space:nowrap}
+.load{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:14px;text-align:center;padding:20px}
+.rot{position:absolute;top:14px;inset-inline-start:14px;font-size:12px;background:rgba(0,0,0,.45);color:#fff;padding:4px 10px;border-radius:12px}
+.det{padding:16px 18px 26px}
+.det .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.det h3{font-size:21px}
+.det .price{font-size:20px}
+.det p{color:var(--muted);margin-top:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="lang" id="lang"></div>
+    <div class="logo">🍽️</div>
+    <h1 id="name"></h1>
+    <div class="tag" id="tag"></div>
+    <div class="info" id="info"></div>
+  </header>
+  <div class="hint" id="hint"></div>
+  <nav id="nav"></nav>
+  <div class="search"><input id="q" type="search"></div>
+  <main id="menu"></main>
+  <div class="empty" id="empty"></div>
+  <footer>
+    <div class="actions" id="actions"></div>
+    <div id="addr"></div>
+  </footer>
+</div>
+
+<div class="modal" id="modal">
+  <div class="sheet">
+    <div class="viewer" id="viewer">
+      <button class="close" id="close" aria-label="close">✕</button>
+    </div>
+    <div class="det">
+      <div class="row"><h3 id="mName"></h3><div class="price" dir="ltr" id="mPrice"></div></div>
+      <p id="mDesc"></p>
+    </div>
+  </div>
+</div>
+
+<script>
+const LANGS = { ar:"ع", fr:"FR", en:"EN" };
+let lang = "ar";
+try { lang = localStorage.getItem("menu-lang") || "ar"; } catch(e){}
+if (!LANGS[lang]) lang = "ar";
+const T = {
+  ar:{search:"قلب على شي حاجة...", empty:"ما لقينا والو", call:"📞 عيط", wa:"واتساب", wifi:"📶 Wifi:",
+      hint:"<b>✨ جديد:</b> ضغط على الطبسيل اللي فيه <b>3D</b> وشوفو قدامك فوق الطبلة!",
+      ar:"📱 شوفو فوق الطبلة", rot:"👆 دوّر بصبعك", load:"كيتحمّل...", noar:"دوّر الطبسيل بصبعك باش تشوفو من كل جيهة", fail:"ما قدرناش نحمّلو 3D. تأكد من الأنترنيت."},
+  fr:{search:"Rechercher...", empty:"Aucun résultat", call:"📞 Appeler", wa:"WhatsApp", wifi:"📶 Wifi :",
+      hint:"<b>✨ Nouveau :</b> touchez un plat marqué <b>3D</b> et voyez-le sur votre table !",
+      ar:"📱 Voir sur ma table", rot:"👆 Tournez avec le doigt", load:"Chargement...", noar:"Tournez le plat avec le doigt pour le voir sous tous les angles", fail:"Impossible de charger la 3D. Vérifiez internet."},
+  en:{search:"Search...", empty:"No results", call:"📞 Call", wa:"WhatsApp", wifi:"📶 Wifi:",
+      hint:"<b>✨ New:</b> tap a dish marked <b>3D</b> and see it on your table!",
+      ar:"📱 View on my table", rot:"👆 Drag to rotate", load:"Loading...", noar:"Drag to see the dish from every angle", fail:"Couldn't load 3D. Check your connection."}
+};
+const $ = id => document.getElementById(id);
+const L = (o, k) => o[k + "_" + lang] || o[k + "_fr"] || "";
+const nm = it => it[lang] || it.fr;
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+document.documentElement.style.setProperty("--brand", CAFE.color);
+
+function render(){
+  const t = T[lang];
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  document.title = CAFE.name + " - Menu";
+  $("lang").innerHTML = Object.entries(LANGS).map(([k,v]) => `<button data-l="${k}" class="${k===lang?"on":""}">${v}</button>`).join("");
+  $("name").textContent = CAFE.name;
+  $("tag").textContent = L(CAFE, "tagline");
+  $("info").innerHTML = "";
+  if (CAFE.hours) addChip("🕒 " + CAFE.hours);
+  if (CAFE.wifi) addChip(t.wifi + " " + CAFE.wifi);
+  const has3d = MENU.some(c => c.items.some(i => i.model));
+  $("hint").style.display = has3d ? "" : "none";
+  $("hint").innerHTML = t.hint;
+  $("q").placeholder = t.search;
+  $("empty").textContent = t.empty;
+  $("addr").textContent = CAFE.address;
+
+  $("nav").innerHTML = MENU.map((c,i)=>`<a href="#c${i}" data-i="${i}">${c.icon} ${esc(L(c,"cat"))}</a>`).join("");
+  $("menu").innerHTML = MENU.map((c,i)=>`
+    <section id="c${i}">
+      <h2>${c.icon} ${esc(L(c,"cat"))}</h2>
+      ${c.items.map((it,j)=>{
+        const d = L(it, "d"), tag = it.model ? "button" : "div";
+        return `<${tag} class="item" data-s="${esc((it.ar+" "+it.fr+" "+(it.en||"")).toLowerCase())}" ${it.model?`data-c="${i}" data-j="${j}"`:""}>
+          <div><div class="n">${esc(nm(it))}</div>${d?`<div class="d">${esc(d)}</div>`:""}${it.model?`<span class="b3d">3D 🧊</span>`:""}</div>
+          <div class="price" dir="ltr">${it.price} ${CAFE.currency}</div></${tag}>`;
+      }).join("")}
+    </section>`).join("");
+
+  let a = "";
+  if (CAFE.phone) a += `<a href="tel:${esc(CAFE.phone)}">${t.call}</a>`;
+  if (CAFE.whatsapp) a += `<a class="wa" href="https://wa.me/${esc(CAFE.whatsapp)}">${t.wa}</a>`;
+  $("actions").innerHTML = a;
+  filter(); spy();
+}
+function addChip(txt){ const s=document.createElement("span"); s.textContent=txt; $("info").appendChild(s); }
+
+function filter(){
+  const q = $("q").value.trim().toLowerCase();
+  let any = false;
+  document.querySelectorAll("section").forEach(sec=>{
+    let vis = 0;
+    sec.querySelectorAll(".item").forEach(it=>{
+      const ok = !q || it.dataset.s.includes(q);
+      it.style.display = ok ? "" : "none"; if (ok) vis++;
+    });
+    sec.style.display = vis ? "" : "none"; if (vis) any = true;
+  });
+  $("empty").style.display = any ? "none" : "block";
+}
+function spy(){
+  let cur = 0;
+  document.querySelectorAll("section").forEach((s,i)=>{ if (s.style.display !== "none" && s.getBoundingClientRect().top < 120) cur = i; });
+  document.querySelectorAll("nav a").forEach(a=>{
+    const on = +a.dataset.i === cur; a.classList.toggle("on", on);
+    if (on) a.scrollIntoView({block:"nearest", inline:"nearest"});
+  });
+}
+
+/* ---- 3D ---- */
+function open3d(it){
+  const t = T[lang];
+  $("mName").textContent = nm(it);
+  $("mPrice").textContent = it.price + " " + CAFE.currency;
+  $("mDesc").textContent = L(it, "d");
+  const v = $("viewer");
+  v.querySelectorAll("model-viewer,.load,.rot").forEach(e => e.remove());
+  const load = document.createElement("div"); load.className = "load"; load.textContent = t.load; v.appendChild(load);
+
+  const show = () => {
+    const mv = document.createElement("model-viewer");
+    mv.setAttribute("src", it.model);
+    if (it.ios) mv.setAttribute("ios-src", it.ios);
+    mv.setAttribute("alt", nm(it));
+    ["camera-controls","auto-rotate","ar"].forEach(a => mv.setAttribute(a, ""));
+    mv.setAttribute("ar-modes", "webxr scene-viewer quick-look");
+    mv.setAttribute("ar-placement", "floor");
+    mv.setAttribute("shadow-intensity", "1");
+    mv.setAttribute("touch-action", "pan-y");
+    mv.innerHTML = `<button slot="ar-button" class="arbtn">${t.ar}</button>`;
+    mv.addEventListener("load", () => {
+      load.remove();
+      const r = document.createElement("div"); r.className = "rot";
+      r.textContent = mv.canActivateAR ? t.rot : t.noar;
+      v.appendChild(r);
+    });
+    mv.addEventListener("error", () => { load.textContent = t.fail; });
+    v.appendChild(mv);
+  };
+  if (window.customElements && customElements.get("model-viewer")) show();
+  else if (window.customElements) {
+    customElements.whenDefined("model-viewer").then(show);
+    setTimeout(() => { if (!customElements.get("model-viewer")) load.textContent = t.fail; }, 8000);
+  } else load.textContent = t.fail;
+
+  $("modal").classList.add("open");
+  document.body.classList.add("lock");
+}
+function close3d(){
+  $("modal").classList.remove("open");
+  document.body.classList.remove("lock");
+  $("viewer").querySelectorAll("model-viewer").forEach(e => e.remove());
+}
+
+$("lang").onclick = e => {
+  const l = e.target.dataset.l; if (!l) return;
+  lang = l; try{localStorage.setItem("menu-lang",lang)}catch(_){}
+  render();
+};
+$("menu").onclick = e => {
+  const b = e.target.closest("button.item"); if (!b) return;
+  open3d(MENU[b.dataset.c].items[b.dataset.j]);
+};
+$("close").onclick = close3d;
+$("modal").onclick = e => { if (e.target === $("modal")) close3d(); };
+addEventListener("keydown", e => { if (e.key === "Escape") close3d(); });
+$("q").oninput = filter;
+addEventListener("scroll", spy, {passive:true});
+render();
+</script>
+</body>
+</html>
