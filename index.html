@@ -26,20 +26,21 @@ const CAFE = {
 /* Kol produit:
    ar / fr / en  = smiya     d_ar / d_fr / d_en = description (optionnel)
    price         = thaman    model = fichier 3D .glb (optionnel) -> kayban bouton 3D
-   Les modèles 3D dyal daba ghir TEST (Khronos samples). Bdelhom b dyalek: model: "tajine.glb" */
-const M3D = "https://cdn.jsdelivr.net/gh/KhronosGroup/glTF-Sample-Assets@main/Models/";
+   Les modèles 3D dyal daba: makla 7a9i9iya mscannia (Poly Haven, CC0, fabor).
+   Bdelhom b dyalek mlli tscanni plats dyal l'restaurant: model: "tajine.glb" */
+const M3D = "";   // les fichiers .glb kaykounu f nafs l'dossier m3a index.html
 
 const MENU = [
   { cat_ar: "الأطباق المميزة", cat_fr: "Nos spécialités", cat_en: "Specialties", icon: "⭐", items: [
-    { ar: "حوت مشوي", fr: "Poisson grillé", en: "Grilled fish", price: 85,
-      d_ar: "حوت طري مع خضرة وشرمولة", d_fr: "Poisson frais, légumes et chermoula", d_en: "Fresh fish with vegetables and chermoula",
-      model: M3D + "BarramundiFish/glTF-Binary/BarramundiFish.glb" },
-    { ar: "صحن الزيتون", fr: "Assiette d'olives", en: "Olive plate", price: 15,
-      d_ar: "زيتون بلدي معسل", d_fr: "Olives marinées maison", d_en: "House-marinated olives",
-      model: "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/IridescentDishWithOlives/glTF-Binary/IridescentDishWithOlives.glb" },
-    { ar: "عصير الأفوكا", fr: "Jus d'avocat", en: "Avocado smoothie", price: 22,
-      d_ar: "بالفواكه الجافة", d_fr: "Aux fruits secs", d_en: "With dried fruits",
-      model: M3D + "Avocado/glTF-Binary/Avocado.glb" },
+    { ar: "كيكة الشوكولا والفريز", fr: "Gâteau chocolat-fraise", en: "Strawberry chocolate cake", price: 35,
+      d_ar: "طرف، شوكولا كحلة وفريز طري", d_fr: "Part, chocolat noir et fraises fraîches", d_en: "Slice, dark chocolate and fresh strawberries",
+      model: M3D + "strawberry_chocolate_cake.glb" },
+    { ar: "كيكة الخيزو", fr: "Carrot cake", en: "Carrot cake", price: 30,
+      d_ar: "بالكريمة والكركاع", d_fr: "Crème et noix", d_en: "With cream frosting and walnuts",
+      model: M3D + "carrot_cake.glb" },
+    { ar: "كرواسون بالزبدة", fr: "Croissant au beurre", en: "Butter croissant", price: 8,
+      d_ar: "طري من الفران", d_fr: "Tout frais du four", d_en: "Fresh from the oven",
+      model: M3D + "croissant.glb" },
   ]},
   { cat_ar: "طواجن", cat_fr: "Tajines", cat_en: "Tagines", icon: "🍲", items: [
     { ar: "طاجين الدجاج بالبرقوق", fr: "Tajine poulet aux pruneaux", en: "Chicken tagine with prunes", price: 65 },
@@ -90,8 +91,8 @@ const MENU = [
   { cat_ar: "مشروبات وعصير", cat_fr: "Boissons & jus", cat_en: "Drinks & juices", icon: "🥤", items: [
     { ar: "عصير الليمون", fr: "Jus d'orange", en: "Orange juice", price: 15 },
     { ar: "بانشي", fr: "Panaché", en: "Mixed fruit smoothie", price: 22 },
-    { ar: "ما معدني", fr: "Eau minérale", en: "Mineral water", price: 8,
-      model: M3D + "WaterBottle/glTF-Binary/WaterBottle.glb" },
+    { ar: "ما معدني", fr: "Eau minérale", en: "Mineral water", price: 8 },
+    { ar: "عصير الأفوكا", fr: "Jus d'avocat", en: "Avocado smoothie", price: 22, d_ar: "بالفواكه الجافة", d_fr: "Aux fruits secs", d_en: "With dried fruits" },
     { ar: "مشروبات غازية", fr: "Sodas", en: "Soft drinks", price: 12 },
   ]},
   { cat_ar: "حلويات", cat_fr: "Desserts", cat_en: "Desserts", icon: "🍰", items: [
@@ -218,7 +219,7 @@ if (!LANGS[lang]) lang = "ar";
 const T = {
   ar:{search:"قلب على شي حاجة...", empty:"ما لقينا والو", call:"📞 عيط", wa:"واتساب", wifi:"📶 Wifi:",
       hint:"<b>✨ جديد:</b> ضغط على الطبسيل اللي فيه <b>3D</b> وشوفو قدامك فوق الطبلة!",
-      ar:"📱 شوفو فوق الطبلة", rot:"👆 دوّر بصبعك", load:"كيتحمّل...", noar:"دوّر الطبسيل بصبعك باش تشوفو من كل جيهة", fail:"ما قدرناش نحمّلو 3D. تأكد من الأنترنيت."},
+      ar:"📱 شوفو فوق الطبلة", rot:"👆 دوّر بصبعك", load:"كيتحمّل...", fail:"ما قدرناش نحمّلو 3D. تأكد من الأنترنيت."},
   fr:{search:"Rechercher...", empty:"Aucun résultat", call:"📞 Appeler", wa:"WhatsApp", wifi:"📶 Wifi :",
       hint:"<b>✨ Nouveau :</b> touchez un plat marqué <b>3D</b> et voyez-le sur votre table !",
       ar:"📱 Voir sur ma table", rot:"👆 Tournez avec le doigt", load:"Chargement...", noar:"Tournez le plat avec le doigt pour le voir sous tous les angles", fail:"Impossible de charger la 3D. Vérifiez internet."},
@@ -245,7 +246,7 @@ function render(){
   if (CAFE.wifi) addChip(t.wifi + " " + CAFE.wifi);
   const has3d = MENU.some(c => c.items.some(i => i.model));
   $("hint").style.display = has3d ? "" : "none";
-  $("hint").innerHTML = t.hint;
+  $("hint").innerHTML = "<span>" + t.hint + "</span>";
   $("q").placeholder = t.search;
   $("empty").textContent = t.empty;
   $("addr").textContent = CAFE.address;
@@ -316,8 +317,20 @@ function open3d(it){
     mv.addEventListener("load", () => {
       load.remove();
       const r = document.createElement("div"); r.className = "rot";
-      r.textContent = mv.canActivateAR ? t.rot : t.noar;
+      r.textContent = t.rot;
       v.appendChild(r);
+      // Ila l'navigateur ma 3tach AR (b7al chi navigateurs f Android), n7llo Scene Viewer dyal Google nichan
+      setTimeout(() => {
+        if (mv.canActivateAR || !/android/i.test(navigator.userAgent)) return;
+        const abs = new URL(it.model, location.href).href;
+        const a = document.createElement("a");
+        a.className = "arbtn"; a.textContent = t.ar; a.style.textDecoration = "none";
+        a.href = "intent://arvr.google.com/scene-viewer/1.0?file=" + encodeURIComponent(abs) +
+          "&mode=ar_preferred&title=" + encodeURIComponent(nm(it)) +
+          "#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;S.browser_fallback_url=" +
+          encodeURIComponent(location.href) + ";end;";
+        v.appendChild(a);
+      }, 600);
     });
     mv.addEventListener("error", () => { load.textContent = t.fail; });
     v.appendChild(mv);
