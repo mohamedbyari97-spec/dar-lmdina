@@ -2,9 +2,8 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Menu</title>
-<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
 <script>
 /* =====================================================
    HNA KATBDEL KOLCHI L'KOL RESTAURANT  (ghir had l'bloc)
@@ -24,42 +23,39 @@ const CAFE = {
 };
 
 /* Kol produit:
-   ar / fr / en  = smiya     d_ar / d_fr / d_en = description (optionnel)
-   price         = thaman    model = fichier 3D .glb (optionnel) -> kayban bouton 3D
-   Les modèles 3D dyal daba: makla 7a9i9iya mscannia (Poly Haven, CC0, fabor).
-   Bdelhom b dyalek mlli tscanni plats dyal l'restaurant: model: "tajine.glb" */
-const M3D = "";   // les fichiers .glb kaykounu f nafs l'dossier m3a index.html
-
+   ar / fr / en  = smiya        d_ar / d_fr / d_en = description (optionnel)
+   price         = thaman       img = tswira (optionnel), b7al "tajine.jpg"
+   table         = bach tban f l'camera fo9 l'tbla (optionnel):
+                   cx, cy = wst dyal t-tbsil f tswira (0 l 1)   rx, ry = ch7al 3rid o twil (0 l 1)
+                   tilt   = 50 ila tswira mn lfo9, 0 ila tswira mn ljnb */
 const MENU = [
   { cat_ar: "الأطباق المميزة", cat_fr: "Nos spécialités", cat_en: "Specialties", icon: "⭐", items: [
-    { ar: "كيكة الشوكولا والفريز", fr: "Gâteau chocolat-fraise", en: "Strawberry chocolate cake", price: 35,
-      d_ar: "طرف، شوكولا كحلة وفريز طري", d_fr: "Part, chocolat noir et fraises fraîches", d_en: "Slice, dark chocolate and fresh strawberries",
-      model: M3D + "strawberry_chocolate_cake.glb" },
-    { ar: "كيكة الخيزو", fr: "Carrot cake", en: "Carrot cake", price: 30,
-      d_ar: "بالكريمة والكركاع", d_fr: "Crème et noix", d_en: "With cream frosting and walnuts",
-      model: M3D + "carrot_cake.glb" },
-    { ar: "كرواسون بالزبدة", fr: "Croissant au beurre", en: "Butter croissant", price: 8,
-      d_ar: "طري من الفران", d_fr: "Tout frais du four", d_en: "Fresh from the oven",
-      model: M3D + "croissant.glb" },
+    { ar: "كسكسو بسبع خضاري", fr: "Couscous aux 7 légumes", en: "Couscous with 7 vegetables", price: 60,
+      d_ar: "بالتفاية واللوز، كل نهار جمعة", d_fr: "Avec tfaya et amandes, chaque vendredi", d_en: "With tfaya and almonds, every Friday",
+      img: "couscous.jpg", table: { cx:.51, cy:.49, rx:.49, ry:.49, tilt:50 } },
+    { ar: "كسكسو التفاية", fr: "Couscous tfaya", en: "Couscous tfaya", price: 75,
+      d_ar: "بالبصلة والزبيب واللوز المقلي", d_fr: "Oignons caramélisés, raisins et amandes", d_en: "Caramelized onions, raisins and almonds",
+      img: "tfaya.jpg", table: { cx:.495, cy:.548, rx:.479, ry:.394, tilt:50 } },
+    { ar: "رفيسة بالدجاج البلدي", fr: "Rfissa au poulet beldi", en: "Rfissa with free-range chicken", price: 90,
+      d_ar: "بالعدس والبيض والتمر", d_fr: "Lentilles, œufs et dattes", d_en: "With lentils, eggs and dates",
+      img: "rfissa.jpg", table: { cx:.5, cy:.545, rx:.49, ry:.374, tilt:0 } },
+    { ar: "بسطيلة الدجاج", fr: "Pastilla au poulet", en: "Chicken pastilla", price: 70,
+      d_ar: "باللوز والقرفة والسكر", d_fr: "Amandes, cannelle et sucre glace", d_en: "Almonds, cinnamon and icing sugar",
+      img: "pastilla.jpg", table: { cx:.507, cy:.66, rx:.49, ry:.27, tilt:0 } },
   ]},
   { cat_ar: "طواجن", cat_fr: "Tajines", cat_en: "Tagines", icon: "🍲", items: [
+    { ar: "طاجين الكفتة بالبيض", fr: "Tajine kefta aux œufs", en: "Kefta meatball tagine with eggs", price: 55,
+      d_ar: "بالطماطم والمعدنوس", d_fr: "Sauce tomate et persil", d_en: "Tomato sauce and parsley", img: "kefta.jpg" },
     { ar: "طاجين الدجاج بالبرقوق", fr: "Tajine poulet aux pruneaux", en: "Chicken tagine with prunes", price: 65 },
     { ar: "طاجين اللحم بالبرقوق واللوز", fr: "Tajine viande, pruneaux et amandes", en: "Beef tagine, prunes and almonds", price: 80 },
-    { ar: "طاجين الكفتة بالبيض", fr: "Tajine kefta aux œufs", en: "Kefta meatball tagine with eggs", price: 55 },
     { ar: "طاجين الخضرة", fr: "Tajine de légumes", en: "Vegetable tagine", price: 45 },
     { ar: "طاجين الحوت", fr: "Tajine de poisson", en: "Fish tagine", price: 75 },
   ]},
-  { cat_ar: "كسكسو وأطباق تقليدية", cat_fr: "Couscous & plats traditionnels", cat_en: "Couscous & traditional", icon: "🥘", items: [
-    { ar: "كسكسو بسبع خضاري", fr: "Couscous aux 7 légumes", en: "Couscous with 7 vegetables", price: 60, d_ar: "كل نهار جمعة", d_fr: "Chaque vendredi", d_en: "Every Friday" },
-    { ar: "كسكسو التفاية", fr: "Couscous tfaya", en: "Couscous tfaya", price: 75, d_ar: "بالبصلة والزبيب", d_fr: "Oignons caramélisés et raisins secs", d_en: "Caramelized onions and raisins" },
-    { ar: "بسطيلة الدجاج", fr: "Pastilla au poulet", en: "Chicken pastilla", price: 70 },
-    { ar: "رفيسة", fr: "Rfissa", en: "Rfissa", price: 65, d_ar: "بالدجاج البلدي والعدس", d_fr: "Poulet beldi et lentilles", d_en: "Free-range chicken and lentils" },
-    { ar: "طنجية مراكشية", fr: "Tanjia marrakchia", en: "Marrakech tanjia", price: 90 },
-  ]},
   { cat_ar: "شوربات ومقبلات", cat_fr: "Soupes & entrées", cat_en: "Soups & starters", icon: "🥗", items: [
-    { ar: "حريرة", fr: "Harira", en: "Harira soup", price: 12, d_ar: "مع التمر والشباكية", d_fr: "Avec dattes et chebakia", d_en: "With dates and chebakia" },
+    { ar: "حريرة", fr: "Harira", en: "Harira soup", price: 12, d_ar: "مع التمر والشباكية", d_fr: "Avec dattes et chebakia", d_en: "With dates and chebakia",
+      img: "harira.jpg", table: { cx:.507, cy:.51, rx:.304, ry:.406, tilt:50 } },
+    { ar: "سلاطة مغربية", fr: "Salades marocaines", en: "Moroccan salads", price: 30, d_ar: "6 أنواع", d_fr: "6 variétés", d_en: "6 kinds", img: "salade.jpg" },
     { ar: "بيصارة", fr: "Bissara", en: "Bissara (fava bean soup)", price: 10 },
-    { ar: "سلاطة مغربية", fr: "Salade marocaine", en: "Moroccan salad", price: 20 },
     { ar: "زعلوك", fr: "Zaalouk", en: "Zaalouk (eggplant dip)", price: 18 },
     { ar: "بريوات", fr: "Briouates", en: "Briouats", price: 25, d_ar: "6 حبات، كفتة ولا حوت", d_fr: "6 pièces, viande ou poisson", d_en: "6 pieces, meat or fish" },
   ]},
@@ -69,38 +65,43 @@ const MENU = [
     { ar: "كفتة مشوية", fr: "Kefta grillée", en: "Grilled kefta", price: 50 },
     { ar: "مشوي مشكل (جوج د الناس)", fr: "Grillade mixte (2 pers.)", en: "Mixed grill (for 2)", price: 140 },
   ]},
-  { cat_ar: "سندويتشات", cat_fr: "Sandwichs", cat_en: "Sandwiches", icon: "🥪", items: [
-    { ar: "سندويتش كفتة", fr: "Sandwich kefta", en: "Kefta sandwich", price: 25 },
-    { ar: "سندويتش دجاج", fr: "Sandwich poulet", en: "Chicken sandwich", price: 22 },
-    { ar: "طاكوس", fr: "Tacos", en: "Tacos", price: 35, d_ar: "مع فريت", d_fr: "Avec frites", d_en: "With fries" },
-    { ar: "بانيني", fr: "Panini", en: "Panini", price: 25 },
-  ]},
   { cat_ar: "فطور", cat_fr: "Petit-déjeuner", cat_en: "Breakfast", icon: "🥞", items: [
+    { ar: "مسمن", fr: "Msemen", en: "Msemen (flatbread)", price: 10, d_ar: "بالعسل والزبدة", d_fr: "Miel et beurre", d_en: "With honey and butter", img: "msemen.jpg" },
     { ar: "فطور مغربي", fr: "Petit-déj marocain", en: "Moroccan breakfast", price: 35, d_ar: "مسمن، بغرير، زبدة، عسل، أملو، أتاي", d_fr: "Msemen, baghrir, beurre, miel, amlou, thé", d_en: "Msemen, baghrir, butter, honey, amlou, tea" },
     { ar: "فطور بلدي", fr: "Petit-déj beldi", en: "Beldi breakfast", price: 40, d_ar: "بيض بلدي، زيتون، جبن، خبز، أتاي", d_fr: "Œufs beldi, olives, fromage, pain, thé", d_en: "Free-range eggs, olives, cheese, bread, tea" },
-    { ar: "مسمن بالعسل", fr: "Msemen au miel", en: "Msemen with honey", price: 10 },
     { ar: "حرشة", fr: "Harcha", en: "Harcha", price: 8 },
   ]},
   { cat_ar: "قهوة وأتاي", cat_fr: "Cafés & thés", cat_en: "Coffee & tea", icon: "☕", items: [
+    { ar: "أتاي بالنعناع (براد)", fr: "Thé à la menthe (théière)", en: "Mint tea (pot)", price: 25, img: "atay.jpg" },
+    { ar: "أتاي بالنعناع (كاس)", fr: "Thé à la menthe (verre)", en: "Mint tea (glass)", price: 10 },
     { ar: "قهوة كحلة", fr: "Café noir", en: "Black coffee", price: 10 },
     { ar: "قهوة نص نص", fr: "Café nss-nss", en: "Half coffee, half milk", price: 12 },
     { ar: "كابوتشينو", fr: "Cappuccino", en: "Cappuccino", price: 18 },
-    { ar: "أتاي بالنعناع (كاس)", fr: "Thé à la menthe (verre)", en: "Mint tea (glass)", price: 10 },
-    { ar: "أتاي بالنعناع (براد)", fr: "Thé à la menthe (théière)", en: "Mint tea (pot)", price: 25 },
   ]},
   { cat_ar: "مشروبات وعصير", cat_fr: "Boissons & jus", cat_en: "Drinks & juices", icon: "🥤", items: [
     { ar: "عصير الليمون", fr: "Jus d'orange", en: "Orange juice", price: 15 },
+    { ar: "عصير الأفوكا", fr: "Jus d'avocat", en: "Avocado smoothie", price: 22, d_ar: "بالفواكه الجافة", d_fr: "Aux fruits secs", d_en: "With dried fruits" },
     { ar: "بانشي", fr: "Panaché", en: "Mixed fruit smoothie", price: 22 },
     { ar: "ما معدني", fr: "Eau minérale", en: "Mineral water", price: 8 },
-    { ar: "عصير الأفوكا", fr: "Jus d'avocat", en: "Avocado smoothie", price: 22, d_ar: "بالفواكه الجافة", d_fr: "Aux fruits secs", d_en: "With dried fruits" },
-    { ar: "مشروبات غازية", fr: "Sodas", en: "Soft drinks", price: 12 },
   ]},
   { cat_ar: "حلويات", cat_fr: "Desserts", cat_en: "Desserts", icon: "🍰", items: [
+    { ar: "سفة", fr: "Seffa", en: "Seffa (sweet couscous)", price: 35, d_ar: "بالقرفة واللوز والسكر", d_fr: "Cannelle, amandes et sucre glace", d_en: "Cinnamon, almonds and icing sugar",
+      img: "seffa.jpg", table: { cx:.5, cy:.516, rx:.49, ry:.45, tilt:0 } },
     { ar: "حلويات مغربية (صحن)", fr: "Pâtisseries marocaines", en: "Moroccan pastries", price: 30 },
-    { ar: "سفة", fr: "Seffa", en: "Seffa (sweet vermicelli)", price: 35 },
-    { ar: "كريب بالشوكولا", fr: "Crêpe chocolat", en: "Chocolate crêpe", price: 20 },
     { ar: "سلاطة الفواكه", fr: "Salade de fruits", en: "Fruit salad", price: 20 },
   ]},
+];
+
+/* Tswer dyal d-démo (licences libres). F restaurant 7a9i9i, sta3mel tswer dyal l'plats dyalhom. */
+const CREDITS = [
+  ["couscous, seffa, kefta", "Axel Freeman", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0/"],
+  ["tfaya", "Samarrows", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/"],
+  ["rfissa", "Jamila EL MOUATASSIM", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/"],
+  ["pastilla", "kochtopf", "CC BY-SA 2.0", "https://creativecommons.org/licenses/by-sa/2.0/"],
+  ["harira", "Miansari66", "CC0", "https://creativecommons.org/publicdomain/zero/1.0/"],
+  ["msemen", "Yziyyan", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/"],
+  ["atay", "_demare.thibaut_", "CC BY-SA 2.0", "https://creativecommons.org/licenses/by-sa/2.0/"],
+  ["salades", "midom", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0/"],
 ];
 /* ===================== nhayt l'bloc ===================== */
 </script>
@@ -135,7 +136,7 @@ h1{font-size:26px;letter-spacing:.3px}
 .lang button.on{background:#fff;color:var(--brand)}
 .info{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px;font-size:13px}
 .info span{background:rgba(0,0,0,.18);padding:4px 10px;border-radius:14px}
-.hint{margin:14px 16px 0;padding:10px 14px;border-radius:12px;background:var(--card);border:1px dashed var(--brand);font-size:14px;display:flex;gap:10px;align-items:center}
+.hint{margin:14px 16px 0;padding:10px 14px;border-radius:12px;background:var(--card);border:1px dashed var(--brand);font-size:14px}
 .hint b{color:var(--brand)}
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:8px;overflow-x:auto;padding:10px 16px;scrollbar-width:none}
 nav::-webkit-scrollbar{display:none}
@@ -146,12 +147,15 @@ nav a.on{background:var(--brand);color:#fff;border-color:var(--brand)}
 .search input:focus{border-color:var(--brand)}
 section{padding:18px 16px 4px;scroll-margin-top:60px}
 h2{font-size:19px;margin-bottom:10px;display:flex;align-items:center;gap:8px}
-.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:start;font:inherit;color:inherit}
-button.item{cursor:pointer;border-color:color-mix(in srgb, var(--brand) 45%, var(--line))}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px;display:flex;align-items:center;gap:12px;width:100%;text-align:start;font:inherit;color:inherit}
+.item .txt{flex:1;min-width:0}
+button.item{cursor:pointer;padding:8px 14px 8px 8px}
+[dir=rtl] button.item{padding:8px 8px 8px 14px}
 button.item:active{transform:scale(.99)}
+.thumb{flex:none;width:76px;height:76px;border-radius:10px;object-fit:cover;background:var(--line)}
 .item .n{font-weight:600;font-size:16px}
 .item .d{color:var(--muted);font-size:13px}
-.b3d{display:inline-block;margin-top:5px;font-size:12px;font-weight:700;color:#fff;background:var(--brand);padding:2px 9px;border-radius:10px}
+.tbl{display:inline-block;margin-top:5px;font-size:12px;font-weight:700;color:#fff;background:var(--brand);padding:2px 9px;border-radius:10px}
 .price{flex:none;font-weight:700;color:var(--brand);font-size:16px;white-space:nowrap}
 @media (prefers-color-scheme: dark){ .price{filter:brightness(1.5)} }
 .empty{text-align:center;color:var(--muted);padding:30px 16px;display:none}
@@ -159,24 +163,45 @@ footer{text-align:center;padding:24px 16px 40px;color:var(--muted);font-size:13p
 .actions{display:flex;gap:10px;justify-content:center;margin-bottom:14px}
 .actions a{text-decoration:none;color:#fff;background:var(--brand);padding:10px 18px;border-radius:12px;font-weight:600;font-size:14px}
 .actions a.wa{background:#25a35a}
+.credits{margin-top:18px;font-size:11px;opacity:.75}
+.credits summary{cursor:pointer}
+.credits a{color:inherit}
 
-/* ---- fenêtre 3D ---- */
-.modal{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.55);display:none;align-items:flex-end;justify-content:center}
+/* ---- fiche dyal l'plat ---- */
+.modal{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.6);display:none;align-items:flex-end;justify-content:center}
 .modal.open{display:flex}
-.sheet{background:var(--bg);width:100%;max-width:560px;border-radius:22px 22px 0 0;overflow:hidden;animation:up .25s ease}
+.sheet{background:var(--bg);width:100%;max-width:560px;border-radius:22px 22px 0 0;overflow:hidden;animation:up .25s ease;max-height:94vh;display:flex;flex-direction:column}
 @keyframes up{from{transform:translateY(40px);opacity:.4}}
-.viewer{position:relative;height:min(58vh,420px);background:radial-gradient(circle at 50% 40%, #fff, #e9e1d6)}
-@media (prefers-color-scheme: dark){ .viewer{background:radial-gradient(circle at 50% 40%, #3a3129, #1d1813)} }
-model-viewer{width:100%;height:100%;--poster-color:transparent}
-.close{position:absolute;top:12px;inset-inline-end:12px;z-index:3;width:38px;height:38px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:20px;cursor:pointer}
-.arbtn{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);border:0;background:var(--brand);color:#fff;font-size:16px;font-weight:700;padding:13px 22px;border-radius:30px;box-shadow:0 6px 18px rgba(0,0,0,.25);cursor:pointer;white-space:nowrap}
-.load{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:14px;text-align:center;padding:20px}
-.rot{position:absolute;top:14px;inset-inline-start:14px;font-size:12px;background:rgba(0,0,0,.45);color:#fff;padding:4px 10px;border-radius:12px}
-.det{padding:16px 18px 26px}
+.photo{position:relative;flex:none}
+.photo img{display:block;width:100%;max-height:55vh;object-fit:cover}
+.close{position:absolute;top:12px;inset-inline-end:12px;z-index:3;width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:20px;cursor:pointer}
+.det{padding:16px 18px calc(22px + env(safe-area-inset-bottom))}
 .det .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 .det h3{font-size:21px}
 .det .price{font-size:20px}
 .det p{color:var(--muted);margin-top:4px}
+.go{margin-top:16px;width:100%;border:0;background:var(--brand);color:#fff;font-size:17px;font-weight:700;padding:15px;border-radius:14px;cursor:pointer}
+
+/* ---- camera ---- */
+.cam{position:fixed;inset:0;z-index:40;background:#000;display:none;touch-action:none;overflow:hidden;user-select:none;-webkit-user-select:none}
+.cam.open{display:block}
+.cam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dish,.shadow{position:absolute;left:0;top:0;transform-origin:50% 50%;will-change:transform;pointer-events:none}
+.dish{overflow:hidden;border-radius:50%;
+  -webkit-mask-image:radial-gradient(closest-side, #000 86%, transparent 100%);
+          mask-image:radial-gradient(closest-side, #000 86%, transparent 100%)}
+.dish img{position:absolute;display:block;max-width:none}
+.shadow{border-radius:50%;background:radial-gradient(closest-side, rgba(0,0,0,.55), rgba(0,0,0,.25) 60%, transparent 100%);filter:blur(6px)}
+.camtop{position:absolute;top:0;left:0;right:0;padding:calc(12px + env(safe-area-inset-top)) 14px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px;background:linear-gradient(rgba(0,0,0,.55),transparent);color:#fff}
+.camtop .t{font-weight:700;font-size:16px;text-shadow:0 1px 3px #000}
+.camtop button{width:42px;height:42px;border-radius:50%;border:0;background:rgba(0,0,0,.5);color:#fff;font-size:20px;cursor:pointer;flex:none}
+.camhint{position:absolute;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(0,0,0,.55);color:#fff;font-size:14px;padding:8px 14px;border-radius:18px;white-space:nowrap;transition:opacity .6s}
+.cambar{position:absolute;left:0;right:0;bottom:0;padding:14px 16px calc(18px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:12px;background:linear-gradient(transparent,rgba(0,0,0,.6))}
+.cambar button{border:0;border-radius:24px;padding:11px 18px;font-size:15px;font-weight:700;cursor:pointer;background:rgba(255,255,255,.92);color:#222}
+.cambar .price{color:#fff;align-self:center;font-size:18px;text-shadow:0 1px 3px #000}
+.camerr{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:30px;text-align:center;color:#fff;font-size:16px;background:#111}
+.camerr.show{display:flex}
+.camerr button{border:0;border-radius:12px;padding:12px 20px;font-size:15px;font-weight:700;background:var(--brand);color:#fff;cursor:pointer}
 </style>
 </head>
 <body>
@@ -196,19 +221,29 @@ model-viewer{width:100%;height:100%;--poster-color:transparent}
   <footer>
     <div class="actions" id="actions"></div>
     <div id="addr"></div>
+    <details class="credits" id="credits"></details>
   </footer>
 </div>
 
 <div class="modal" id="modal">
   <div class="sheet">
-    <div class="viewer" id="viewer">
-      <button class="close" id="close" aria-label="close">✕</button>
-    </div>
+    <div class="photo"><img id="mImg" alt=""><button class="close" id="close" aria-label="close">✕</button></div>
     <div class="det">
       <div class="row"><h3 id="mName"></h3><div class="price" dir="ltr" id="mPrice"></div></div>
       <p id="mDesc"></p>
+      <button class="go" id="go"></button>
     </div>
   </div>
+</div>
+
+<div class="cam" id="cam">
+  <video id="vid" playsinline muted autoplay></video>
+  <div class="shadow" id="shadow"></div>
+  <div class="dish" id="dish"><img id="dImg" alt=""></div>
+  <div class="camtop"><div class="t" id="cName"></div><button id="cClose" aria-label="close">✕</button></div>
+  <div class="camhint" id="cHint"></div>
+  <div class="cambar"><button id="cMinus">−</button><div class="price" dir="ltr" id="cPrice"></div><button id="cPlus">+</button></div>
+  <div class="camerr" id="cErr"><div id="cErrTxt"></div><button id="cErrBtn"></button></div>
 </div>
 
 <script>
@@ -218,14 +253,17 @@ try { lang = localStorage.getItem("menu-lang") || "ar"; } catch(e){}
 if (!LANGS[lang]) lang = "ar";
 const T = {
   ar:{search:"قلب على شي حاجة...", empty:"ما لقينا والو", call:"📞 عيط", wa:"واتساب", wifi:"📶 Wifi:",
-      hint:"<b>✨ جديد:</b> ضغط على الطبسيل اللي فيه <b>3D</b> وشوفو قدامك فوق الطبلة!",
-      ar:"📱 شوفو فوق الطبلة", rot:"👆 دوّر بصبعك", load:"كيتحمّل...", fail:"ما قدرناش نحمّلو 3D. تأكد من الأنترنيت."},
+      hint:"<b>✨ جديد:</b> ضغط على الطبسيل اللي فيه <b>📷</b> وشوفو بالكاميرا فوق الطبلة ديالك!",
+      tbl:"📷 فوق الطبلة", go:"📷 شوفو فوق الطبلة", camhint:"👆 حرّكو بصبعك · 🤏 كبّرو بجوج صوابع",
+      noperm:"خاصك تعطي الإذن للكاميرا باش تشوف الطبسيل فوق الطبلة.", nocam:"ما قدرناش نحلّو الكاميرا. حلّ المنيو فـ Google Chrome ولا Safari.", back:"رجوع للمنيو", credits:"التصاور"},
   fr:{search:"Rechercher...", empty:"Aucun résultat", call:"📞 Appeler", wa:"WhatsApp", wifi:"📶 Wifi :",
-      hint:"<b>✨ Nouveau :</b> touchez un plat marqué <b>3D</b> et voyez-le sur votre table !",
-      ar:"📱 Voir sur ma table", rot:"👆 Tournez avec le doigt", load:"Chargement...", noar:"Tournez le plat avec le doigt pour le voir sous tous les angles", fail:"Impossible de charger la 3D. Vérifiez internet."},
+      hint:"<b>✨ Nouveau :</b> touchez un plat marqué <b>📷</b> et voyez-le sur votre table avec la caméra !",
+      tbl:"📷 Sur ma table", go:"📷 Voir sur ma table", camhint:"👆 Déplacez avec le doigt · 🤏 Zoomez à deux doigts",
+      noperm:"Autorisez la caméra pour voir le plat sur votre table.", nocam:"Impossible d'ouvrir la caméra. Ouvrez le menu dans Chrome ou Safari.", back:"Retour au menu", credits:"Photos"},
   en:{search:"Search...", empty:"No results", call:"📞 Call", wa:"WhatsApp", wifi:"📶 Wifi:",
-      hint:"<b>✨ New:</b> tap a dish marked <b>3D</b> and see it on your table!",
-      ar:"📱 View on my table", rot:"👆 Drag to rotate", load:"Loading...", noar:"Drag to see the dish from every angle", fail:"Couldn't load 3D. Check your connection."}
+      hint:"<b>✨ New:</b> tap a dish marked <b>📷</b> and see it on your table with your camera!",
+      tbl:"📷 On my table", go:"📷 See it on my table", camhint:"👆 Drag to move · 🤏 Pinch to resize",
+      noperm:"Allow camera access to see the dish on your table.", nocam:"Couldn't open the camera. Open the menu in Chrome or Safari.", back:"Back to menu", credits:"Photos"}
 };
 const $ = id => document.getElementById(id);
 const L = (o, k) => o[k + "_" + lang] || o[k + "_fr"] || "";
@@ -244,9 +282,9 @@ function render(){
   $("info").innerHTML = "";
   if (CAFE.hours) addChip("🕒 " + CAFE.hours);
   if (CAFE.wifi) addChip(t.wifi + " " + CAFE.wifi);
-  const has3d = MENU.some(c => c.items.some(i => i.model));
-  $("hint").style.display = has3d ? "" : "none";
-  $("hint").innerHTML = "<span>" + t.hint + "</span>";
+  const hasTbl = MENU.some(c => c.items.some(i => i.table));
+  $("hint").style.display = hasTbl ? "" : "none";
+  $("hint").innerHTML = t.hint;
   $("q").placeholder = t.search;
   $("empty").textContent = t.empty;
   $("addr").textContent = CAFE.address;
@@ -256,9 +294,10 @@ function render(){
     <section id="c${i}">
       <h2>${c.icon} ${esc(L(c,"cat"))}</h2>
       ${c.items.map((it,j)=>{
-        const d = L(it, "d"), tag = it.model ? "button" : "div";
-        return `<${tag} class="item" data-s="${esc((it.ar+" "+it.fr+" "+(it.en||"")).toLowerCase())}" ${it.model?`data-c="${i}" data-j="${j}"`:""}>
-          <div><div class="n">${esc(nm(it))}</div>${d?`<div class="d">${esc(d)}</div>`:""}${it.model?`<span class="b3d">3D 🧊</span>`:""}</div>
+        const d = L(it, "d"), tag = it.img ? "button" : "div";
+        return `<${tag} class="item" data-s="${esc((it.ar+" "+it.fr+" "+(it.en||"")).toLowerCase())}" ${it.img?`data-c="${i}" data-j="${j}"`:""}>
+          ${it.img?`<img class="thumb" src="${esc(it.img)}" alt="" loading="lazy">`:""}
+          <div class="txt"><div class="n">${esc(nm(it))}</div>${d?`<div class="d">${esc(d)}</div>`:""}${it.table?`<span class="tbl">${t.tbl}</span>`:""}</div>
           <div class="price" dir="ltr">${it.price} ${CAFE.currency}</div></${tag}>`;
       }).join("")}
     </section>`).join("");
@@ -267,6 +306,9 @@ function render(){
   if (CAFE.phone) a += `<a href="tel:${esc(CAFE.phone)}">${t.call}</a>`;
   if (CAFE.whatsapp) a += `<a class="wa" href="https://wa.me/${esc(CAFE.whatsapp)}">${t.wa}</a>`;
   $("actions").innerHTML = a;
+  $("credits").innerHTML = `<summary>${t.credits}</summary>` + CREDITS.map(c =>
+    `<div>${esc(c[0])}: ${esc(c[1])} · <a href="${esc(c[3])}" target="_blank" rel="noopener">${esc(c[2])}</a></div>`).join("");
+  $("credits").style.display = CREDITS.length ? "" : "none";
   filter(); spy();
 }
 function addChip(txt){ const s=document.createElement("span"); s.textContent=txt; $("info").appendChild(s); }
@@ -293,62 +335,105 @@ function spy(){
   });
 }
 
-/* ---- 3D ---- */
-function open3d(it){
-  const t = T[lang];
+/* ---- fiche ---- */
+let cur = null;
+function openItem(it){
+  cur = it;
+  $("mImg").src = it.img;
   $("mName").textContent = nm(it);
   $("mPrice").textContent = it.price + " " + CAFE.currency;
   $("mDesc").textContent = L(it, "d");
-  const v = $("viewer");
-  v.querySelectorAll("model-viewer,.load,.rot").forEach(e => e.remove());
-  const load = document.createElement("div"); load.className = "load"; load.textContent = t.load; v.appendChild(load);
-
-  const show = () => {
-    const mv = document.createElement("model-viewer");
-    mv.setAttribute("src", it.model);
-    if (it.ios) mv.setAttribute("ios-src", it.ios);
-    mv.setAttribute("alt", nm(it));
-    ["camera-controls","auto-rotate","ar"].forEach(a => mv.setAttribute(a, ""));
-    mv.setAttribute("ar-modes", "webxr scene-viewer quick-look");
-    mv.setAttribute("ar-placement", "floor");
-    mv.setAttribute("shadow-intensity", "1");
-    mv.setAttribute("touch-action", "pan-y");
-    mv.innerHTML = `<button slot="ar-button" class="arbtn">${t.ar}</button>`;
-    mv.addEventListener("load", () => {
-      load.remove();
-      const r = document.createElement("div"); r.className = "rot";
-      r.textContent = t.rot;
-      v.appendChild(r);
-      // Ila l'navigateur ma 3tach AR (b7al chi navigateurs f Android), n7llo Scene Viewer dyal Google nichan
-      setTimeout(() => {
-        if (mv.canActivateAR || !/android/i.test(navigator.userAgent)) return;
-        const abs = new URL(it.model, location.href).href;
-        const a = document.createElement("a");
-        a.className = "arbtn"; a.textContent = t.ar; a.style.textDecoration = "none";
-        a.href = "intent://arvr.google.com/scene-viewer/1.0?file=" + encodeURIComponent(abs) +
-          "&mode=ar_preferred&title=" + encodeURIComponent(nm(it)) +
-          "#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;S.browser_fallback_url=" +
-          encodeURIComponent(location.href) + ";end;";
-        v.appendChild(a);
-      }, 600);
-    });
-    mv.addEventListener("error", () => { load.textContent = t.fail; });
-    v.appendChild(mv);
-  };
-  if (window.customElements && customElements.get("model-viewer")) show();
-  else if (window.customElements) {
-    customElements.whenDefined("model-viewer").then(show);
-    setTimeout(() => { if (!customElements.get("model-viewer")) load.textContent = t.fail; }, 8000);
-  } else load.textContent = t.fail;
-
+  $("go").textContent = T[lang].go;
+  $("go").style.display = it.table ? "" : "none";
   $("modal").classList.add("open");
   document.body.classList.add("lock");
 }
-function close3d(){
-  $("modal").classList.remove("open");
-  document.body.classList.remove("lock");
-  $("viewer").querySelectorAll("model-viewer").forEach(e => e.remove());
+function closeItem(){ $("modal").classList.remove("open"); document.body.classList.remove("lock"); }
+
+/* ---- camera: l'tswira fo9 l'tbla ---- */
+let stream = null;
+const st = { x:0, y:0, s:1, w:0, h:0, tilt:0 };
+function place(){
+  const tr = `translate(${st.x - st.w/2}px, ${st.y - st.h/2}px) scale(${st.s})`;
+  const tilt = st.tilt ? ` perspective(${st.w*2.2}px) rotateX(${st.tilt}deg)` : "";
+  $("dish").style.transform = tr + tilt;
+  $("shadow").style.transform = `translate(${st.x - st.w/2}px, ${st.y - st.h/2 + st.h*0.10*st.s}px) scale(${st.s*1.04}, ${st.s*(st.tilt?0.62:0.95)})`;
 }
+function layoutDish(it){
+  const T0 = it.table, im = $("dImg");
+  const iw = im.naturalWidth || 1000, ih = im.naturalHeight || 1000;
+  const bw = 2*T0.rx*iw, bh = 2*T0.ry*ih;               // ellipse dyal t-tbsil f tswira
+  const W = Math.min(innerWidth*0.78, 460), H = W * bh / bw;
+  const k = W / bw;                                     // pixels f l'écran / pixels f tswira
+  st.w = W; st.h = H; st.tilt = T0.tilt || 0;
+  for (const el of [$("dish"), $("shadow")]) { el.style.width = W+"px"; el.style.height = H+"px"; }
+  im.style.width = iw*k + "px"; im.style.height = ih*k + "px";
+  im.style.left = -(T0.cx - T0.rx)*iw*k + "px"; im.style.top = -(T0.cy - T0.ry)*ih*k + "px";
+  st.x = innerWidth/2; st.y = innerHeight*0.6; st.s = 1;
+  place();
+}
+async function openCam(){
+  const it = cur, t = T[lang];
+  closeItem();
+  $("cam").classList.add("open"); document.body.classList.add("lock");
+  $("cName").textContent = nm(it);
+  $("cPrice").textContent = it.price + " " + CAFE.currency;
+  $("cHint").textContent = t.camhint; $("cHint").style.opacity = 1;
+  setTimeout(()=>{ $("cHint").style.opacity = 0; }, 4500);
+  $("cErr").classList.remove("show");
+  $("dImg").onload = () => layoutDish(it);
+  $("dImg").src = it.img;
+  if ($("dImg").complete) layoutDish(it);
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return camError(t.nocam);
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" }, width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: false });
+    $("vid").srcObject = stream;
+    await $("vid").play().catch(()=>{});
+  } catch (e) {
+    camError(e && (e.name === "NotAllowedError" || e.name === "SecurityError") ? t.noperm : t.nocam);
+  }
+}
+function camError(msg){
+  $("cErrTxt").textContent = msg;
+  $("cErrBtn").textContent = T[lang].back;
+  $("cErr").classList.add("show");
+}
+function closeCam(){
+  if (stream) { stream.getTracks().forEach(tr => tr.stop()); stream = null; }
+  $("vid").srcObject = null;
+  $("cam").classList.remove("open"); document.body.classList.remove("lock");
+}
+/* gestes: sb3 wa7ed = 7errek, jouj sbo3a = kbber/sghhar */
+const pts = new Map(); let g0 = null;
+function gStart(){
+  const p = [...pts.values()];
+  g0 = { x: st.x, y: st.y, s: st.s, p };
+  if (p.length === 2) g0.d = Math.hypot(p[0].x-p[1].x, p[0].y-p[1].y), g0.c = {x:(p[0].x+p[1].x)/2, y:(p[0].y+p[1].y)/2};
+}
+$("cam").addEventListener("pointerdown", e => {
+  if (e.target.closest("button")) return;
+  $("cam").setPointerCapture?.(e.pointerId);
+  pts.set(e.pointerId, {x:e.clientX, y:e.clientY}); gStart();
+});
+$("cam").addEventListener("pointermove", e => {
+  if (!pts.has(e.pointerId) || !g0) return;
+  pts.set(e.pointerId, {x:e.clientX, y:e.clientY});
+  const p = [...pts.values()];
+  if (p.length === 1 && g0.p.length === 1) { st.x = g0.x + p[0].x - g0.p[0].x; st.y = g0.y + p[0].y - g0.p[0].y; }
+  else if (p.length >= 2 && g0.d) {
+    const d = Math.hypot(p[0].x-p[1].x, p[0].y-p[1].y), c = {x:(p[0].x+p[1].x)/2, y:(p[0].y+p[1].y)/2};
+    st.s = Math.min(3, Math.max(0.3, g0.s * d / g0.d));
+    st.x = g0.x + c.x - g0.c.x; st.y = g0.y + c.y - g0.c.y;
+  }
+  place();
+});
+for (const ev of ["pointerup","pointercancel"]) $("cam").addEventListener(ev, e => { pts.delete(e.pointerId); gStart(); });
+$("cam").addEventListener("wheel", e => { e.preventDefault(); st.s = Math.min(3, Math.max(0.3, st.s * (e.deltaY < 0 ? 1.08 : 0.92))); place(); }, {passive:false});
+$("cPlus").onclick = () => { st.s = Math.min(3, st.s*1.15); place(); };
+$("cMinus").onclick = () => { st.s = Math.max(0.3, st.s/1.15); place(); };
+$("cClose").onclick = closeCam;
+$("cErrBtn").onclick = closeCam;
+addEventListener("resize", () => { if ($("cam").classList.contains("open") && cur) layoutDish(cur); });
 
 $("lang").onclick = e => {
   const l = e.target.dataset.l; if (!l) return;
@@ -357,11 +442,12 @@ $("lang").onclick = e => {
 };
 $("menu").onclick = e => {
   const b = e.target.closest("button.item"); if (!b) return;
-  open3d(MENU[b.dataset.c].items[b.dataset.j]);
+  openItem(MENU[b.dataset.c].items[b.dataset.j]);
 };
-$("close").onclick = close3d;
-$("modal").onclick = e => { if (e.target === $("modal")) close3d(); };
-addEventListener("keydown", e => { if (e.key === "Escape") close3d(); });
+$("go").onclick = openCam;
+$("close").onclick = closeItem;
+$("modal").onclick = e => { if (e.target === $("modal")) closeItem(); };
+addEventListener("keydown", e => { if (e.key === "Escape") { closeCam(); closeItem(); } });
 $("q").oninput = filter;
 addEventListener("scroll", spy, {passive:true});
 render();
