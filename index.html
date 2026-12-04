@@ -25,23 +25,24 @@ const CAFE = {
 /* Kol produit:
    ar / fr / en  = smiya        d_ar / d_fr / d_en = description (optionnel)
    price         = thaman       img = tswira (optionnel), b7al "tajine.jpg"
-   table         = bach tban f l'camera fo9 l'tbla (optionnel):
+   model         = fichier 3D mscanni (.glb) -> kayban b 3D 7a9i9i fo9 l'tbla (optionnel)
+   table         = bach tban TSWIRA f l'camera fo9 l'tbla (ila ma kanch model):
                    cx, cy = wst dyal t-tbsil f tswira (0 l 1)   rx, ry = ch7al 3rid o twil (0 l 1)
-                   tilt   = 50 ila tswira mn lfo9, 0 ila tswira mn ljnb */
+                   top    = true ila tswira mn lfo9, false ila mn ljnb */
 const MENU = [
   { cat_ar: "الأطباق المميزة", cat_fr: "Nos spécialités", cat_en: "Specialties", icon: "⭐", items: [
     { ar: "كسكسو بسبع خضاري", fr: "Couscous aux 7 légumes", en: "Couscous with 7 vegetables", price: 60,
       d_ar: "بالتفاية واللوز، كل نهار جمعة", d_fr: "Avec tfaya et amandes, chaque vendredi", d_en: "With tfaya and almonds, every Friday",
-      img: "couscous.jpg", table: { cx:.51, cy:.49, rx:.49, ry:.49, tilt:50 } },
+      img: "couscous.jpg", table: { cx:.505, cy:.49, rx:.47, ry:.47, top:true } },
     { ar: "كسكسو التفاية", fr: "Couscous tfaya", en: "Couscous tfaya", price: 75,
       d_ar: "بالبصلة والزبيب واللوز المقلي", d_fr: "Oignons caramélisés, raisins et amandes", d_en: "Caramelized onions, raisins and almonds",
-      img: "tfaya.jpg", table: { cx:.495, cy:.548, rx:.479, ry:.394, tilt:50 } },
+      img: "tfaya.jpg", table: { cx:.5, cy:.55, rx:.46, ry:.385, top:true } },
     { ar: "رفيسة بالدجاج البلدي", fr: "Rfissa au poulet beldi", en: "Rfissa with free-range chicken", price: 90,
       d_ar: "بالعدس والبيض والتمر", d_fr: "Lentilles, œufs et dattes", d_en: "With lentils, eggs and dates",
-      img: "rfissa.jpg", table: { cx:.5, cy:.545, rx:.49, ry:.374, tilt:0 } },
+      img: "rfissa.jpg", table: { cx:.495, cy:.55, rx:.465, ry:.36, top:false } },
     { ar: "بسطيلة الدجاج", fr: "Pastilla au poulet", en: "Chicken pastilla", price: 70,
       d_ar: "باللوز والقرفة والسكر", d_fr: "Amandes, cannelle et sucre glace", d_en: "Almonds, cinnamon and icing sugar",
-      img: "pastilla.jpg", table: { cx:.507, cy:.66, rx:.49, ry:.27, tilt:0 } },
+      img: "pastilla.jpg", table: { cx:.507, cy:.66, rx:.47, ry:.26, top:false } },
   ]},
   { cat_ar: "طواجن", cat_fr: "Tajines", cat_en: "Tagines", icon: "🍲", items: [
     { ar: "طاجين الكفتة بالبيض", fr: "Tajine kefta aux œufs", en: "Kefta meatball tagine with eggs", price: 55,
@@ -53,7 +54,7 @@ const MENU = [
   ]},
   { cat_ar: "شوربات ومقبلات", cat_fr: "Soupes & entrées", cat_en: "Soups & starters", icon: "🥗", items: [
     { ar: "حريرة", fr: "Harira", en: "Harira soup", price: 12, d_ar: "مع التمر والشباكية", d_fr: "Avec dattes et chebakia", d_en: "With dates and chebakia",
-      img: "harira.jpg", table: { cx:.507, cy:.51, rx:.304, ry:.406, tilt:50 } },
+      img: "harira.jpg", table: { cx:.507, cy:.51, rx:.3, ry:.4, top:true } },
     { ar: "سلاطة مغربية", fr: "Salades marocaines", en: "Moroccan salads", price: 30, d_ar: "6 أنواع", d_fr: "6 variétés", d_en: "6 kinds", img: "salade.jpg" },
     { ar: "بيصارة", fr: "Bissara", en: "Bissara (fava bean soup)", price: 10 },
     { ar: "زعلوك", fr: "Zaalouk", en: "Zaalouk (eggplant dip)", price: 18 },
@@ -66,9 +67,10 @@ const MENU = [
     { ar: "مشوي مشكل (جوج د الناس)", fr: "Grillade mixte (2 pers.)", en: "Mixed grill (for 2)", price: 140 },
   ]},
   { cat_ar: "فطور", cat_fr: "Petit-déjeuner", cat_en: "Breakfast", icon: "🥞", items: [
+    { ar: "كرواسون بالزبدة", fr: "Croissant au beurre", en: "Butter croissant", price: 8, d_ar: "طري من الفران", d_fr: "Tout frais du four", d_en: "Fresh from the oven",
+      img: "croissant.png", model: "croissant.glb" },
     { ar: "مسمن", fr: "Msemen", en: "Msemen (flatbread)", price: 10, d_ar: "بالعسل والزبدة", d_fr: "Miel et beurre", d_en: "With honey and butter", img: "msemen.jpg" },
     { ar: "فطور مغربي", fr: "Petit-déj marocain", en: "Moroccan breakfast", price: 35, d_ar: "مسمن، بغرير، زبدة، عسل، أملو، أتاي", d_fr: "Msemen, baghrir, beurre, miel, amlou, thé", d_en: "Msemen, baghrir, butter, honey, amlou, tea" },
-    { ar: "فطور بلدي", fr: "Petit-déj beldi", en: "Beldi breakfast", price: 40, d_ar: "بيض بلدي، زيتون، جبن، خبز، أتاي", d_fr: "Œufs beldi, olives, fromage, pain, thé", d_en: "Free-range eggs, olives, cheese, bread, tea" },
     { ar: "حرشة", fr: "Harcha", en: "Harcha", price: 8 },
   ]},
   { cat_ar: "قهوة وأتاي", cat_fr: "Cafés & thés", cat_en: "Coffee & tea", icon: "☕", items: [
@@ -85,14 +87,18 @@ const MENU = [
     { ar: "ما معدني", fr: "Eau minérale", en: "Mineral water", price: 8 },
   ]},
   { cat_ar: "حلويات", cat_fr: "Desserts", cat_en: "Desserts", icon: "🍰", items: [
+    { ar: "كيكة الشوكولا والفريز", fr: "Gâteau chocolat-fraise", en: "Strawberry chocolate cake", price: 35,
+      d_ar: "شوكولا كحلة وفريز طري", d_fr: "Chocolat noir et fraises fraîches", d_en: "Dark chocolate and fresh strawberries",
+      img: "cake_fraise.png", model: "strawberry_chocolate_cake.glb" },
+    { ar: "كيكة الخيزو", fr: "Carrot cake", en: "Carrot cake", price: 30, d_ar: "بالكريمة والكركاع", d_fr: "Crème et noix", d_en: "Cream frosting and walnuts",
+      img: "cake_khizou.png", model: "carrot_cake.glb" },
     { ar: "سفة", fr: "Seffa", en: "Seffa (sweet couscous)", price: 35, d_ar: "بالقرفة واللوز والسكر", d_fr: "Cannelle, amandes et sucre glace", d_en: "Cinnamon, almonds and icing sugar",
-      img: "seffa.jpg", table: { cx:.5, cy:.516, rx:.49, ry:.45, tilt:0 } },
+      img: "seffa.jpg", table: { cx:.5, cy:.52, rx:.47, ry:.44, top:false } },
     { ar: "حلويات مغربية (صحن)", fr: "Pâtisseries marocaines", en: "Moroccan pastries", price: 30 },
-    { ar: "سلاطة الفواكه", fr: "Salade de fruits", en: "Fruit salad", price: 20 },
   ]},
 ];
 
-/* Tswer dyal d-démo (licences libres). F restaurant 7a9i9i, sta3mel tswer dyal l'plats dyalhom. */
+/* Tswer o 3D dyal d-démo (licences libres). F restaurant 7a9i9i, sta3mel tswer dyal l'plats dyalhom. */
 const CREDITS = [
   ["couscous, seffa, kefta", "Axel Freeman", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0/"],
   ["tfaya", "Samarrows", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/"],
@@ -102,6 +108,7 @@ const CREDITS = [
   ["msemen", "Yziyyan", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/"],
   ["atay", "_demare.thibaut_", "CC BY-SA 2.0", "https://creativecommons.org/licenses/by-sa/2.0/"],
   ["salades", "midom", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0/"],
+  ["3D (gâteaux, croissant)", "Poly Haven", "CC0", "https://polyhaven.com/license"],
 ];
 /* ===================== nhayt l'bloc ===================== */
 </script>
@@ -153,9 +160,11 @@ button.item{cursor:pointer;padding:8px 14px 8px 8px}
 [dir=rtl] button.item{padding:8px 8px 8px 14px}
 button.item:active{transform:scale(.99)}
 .thumb{flex:none;width:76px;height:76px;border-radius:10px;object-fit:cover;background:var(--line)}
+.thumb.png{object-fit:contain;background:radial-gradient(circle,#fff,#eee5d9)}
 .item .n{font-weight:600;font-size:16px}
 .item .d{color:var(--muted);font-size:13px}
 .tbl{display:inline-block;margin-top:5px;font-size:12px;font-weight:700;color:#fff;background:var(--brand);padding:2px 9px;border-radius:10px}
+.tbl.d3{background:#2d6a4f}
 .price{flex:none;font-weight:700;color:var(--brand);font-size:16px;white-space:nowrap}
 @media (prefers-color-scheme: dark){ .price{filter:brightness(1.5)} }
 .empty{text-align:center;color:var(--muted);padding:30px 16px;display:none}
@@ -174,6 +183,7 @@ footer{text-align:center;padding:24px 16px 40px;color:var(--muted);font-size:13p
 @keyframes up{from{transform:translateY(40px);opacity:.4}}
 .photo{position:relative;flex:none}
 .photo img{display:block;width:100%;max-height:55vh;object-fit:cover}
+.photo model-viewer{display:block;width:100%;height:min(50vh,380px);background:radial-gradient(circle at 50% 40%, #fff, #e9e1d6);--poster-color:transparent}
 .close{position:absolute;top:12px;inset-inline-end:12px;z-index:3;width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:20px;cursor:pointer}
 .det{padding:16px 18px calc(22px + env(safe-area-inset-bottom))}
 .det .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
@@ -186,22 +196,31 @@ footer{text-align:center;padding:24px 16px 40px;color:var(--muted);font-size:13p
 .cam{position:fixed;inset:0;z-index:40;background:#000;display:none;touch-action:none;overflow:hidden;user-select:none;-webkit-user-select:none}
 .cam.open{display:block}
 .cam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.dish,.shadow{position:absolute;left:0;top:0;transform-origin:50% 50%;will-change:transform;pointer-events:none}
+.dish,.shadow,.m3d{position:absolute;left:0;top:0;transform-origin:50% 50%;will-change:transform;pointer-events:none}
 .dish{overflow:hidden;border-radius:50%;
-  -webkit-mask-image:radial-gradient(closest-side, #000 86%, transparent 100%);
-          mask-image:radial-gradient(closest-side, #000 86%, transparent 100%)}
+  -webkit-mask-image:radial-gradient(closest-side, #000 80%, transparent 100%);
+          mask-image:radial-gradient(closest-side, #000 80%, transparent 100%)}
 .dish img{position:absolute;display:block;max-width:none}
-.shadow{border-radius:50%;background:radial-gradient(closest-side, rgba(0,0,0,.55), rgba(0,0,0,.25) 60%, transparent 100%);filter:blur(6px)}
+.shadow{border-radius:50%;background:radial-gradient(closest-side, rgba(0,0,0,.6), rgba(0,0,0,.3) 55%, transparent 100%);filter:blur(8px)}
+.m3d model-viewer{width:100%;height:100%;background:transparent;--poster-color:transparent}
 .camtop{position:absolute;top:0;left:0;right:0;padding:calc(12px + env(safe-area-inset-top)) 14px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px;background:linear-gradient(rgba(0,0,0,.55),transparent);color:#fff}
 .camtop .t{font-weight:700;font-size:16px;text-shadow:0 1px 3px #000}
 .camtop button{width:42px;height:42px;border-radius:50%;border:0;background:rgba(0,0,0,.5);color:#fff;font-size:20px;cursor:pointer;flex:none}
-.camhint{position:absolute;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(0,0,0,.55);color:#fff;font-size:14px;padding:8px 14px;border-radius:18px;white-space:nowrap;transition:opacity .6s}
-.cambar{position:absolute;left:0;right:0;bottom:0;padding:14px 16px calc(18px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:12px;background:linear-gradient(transparent,rgba(0,0,0,.6))}
-.cambar button{border:0;border-radius:24px;padding:11px 18px;font-size:15px;font-weight:700;cursor:pointer;background:rgba(255,255,255,.92);color:#222}
-.cambar .price{color:#fff;align-self:center;font-size:18px;text-shadow:0 1px 3px #000}
+.camhint{position:absolute;left:50%;bottom:calc(110px + env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(0,0,0,.55);color:#fff;font-size:14px;padding:8px 14px;border-radius:18px;white-space:nowrap;transition:opacity .6s;pointer-events:none}
+.cambar{position:absolute;left:0;right:0;bottom:0;padding:14px 16px calc(18px + env(safe-area-inset-bottom));display:flex;justify-content:center;align-items:center;gap:14px;background:linear-gradient(transparent,rgba(0,0,0,.6))}
+.cambar button{border:0;border-radius:50%;width:48px;height:48px;font-size:22px;font-weight:700;cursor:pointer;background:rgba(255,255,255,.92);color:#222}
+.cambar .snap{width:68px;height:68px;font-size:28px;border:4px solid rgba(255,255,255,.6);background:#fff;background-clip:padding-box}
+.cambar .price{color:#fff;font-size:17px;text-shadow:0 1px 3px #000;min-width:62px;text-align:center}
+.loading3d{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#fff;background:rgba(0,0,0,.5);padding:8px 14px;border-radius:16px;font-size:14px;display:none}
 .camerr{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:30px;text-align:center;color:#fff;font-size:16px;background:#111}
 .camerr.show{display:flex}
 .camerr button{border:0;border-radius:12px;padding:12px 20px;font-size:15px;font-weight:700;background:var(--brand);color:#fff;cursor:pointer}
+.shot{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.92);display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px}
+.shot.open{display:flex}
+.shot img{max-width:100%;max-height:72vh;border-radius:14px}
+.shot .row{display:flex;gap:10px}
+.shot button,.shot a{border:0;border-radius:12px;padding:12px 18px;font-size:15px;font-weight:700;cursor:pointer;text-decoration:none;background:#fff;color:#222}
+.shot .pri{background:var(--brand);color:#fff}
 </style>
 </head>
 <body>
@@ -227,7 +246,7 @@ footer{text-align:center;padding:24px 16px 40px;color:var(--muted);font-size:13p
 
 <div class="modal" id="modal">
   <div class="sheet">
-    <div class="photo"><img id="mImg" alt=""><button class="close" id="close" aria-label="close">✕</button></div>
+    <div class="photo" id="mPhoto"><button class="close" id="close" aria-label="close">✕</button></div>
     <div class="det">
       <div class="row"><h3 id="mName"></h3><div class="price" dir="ltr" id="mPrice"></div></div>
       <p id="mDesc"></p>
@@ -239,11 +258,22 @@ footer{text-align:center;padding:24px 16px 40px;color:var(--muted);font-size:13p
 <div class="cam" id="cam">
   <video id="vid" playsinline muted autoplay></video>
   <div class="shadow" id="shadow"></div>
-  <div class="dish" id="dish"><img id="dImg" alt=""></div>
-  <div class="camtop"><div class="t" id="cName"></div><button id="cClose" aria-label="close">✕</button></div>
+  <div class="dish" id="dish"><img id="dImg" alt="" crossorigin="anonymous"></div>
+  <div class="m3d" id="m3d"></div>
+  <div class="loading3d" id="load3d"></div>
+  <div class="camtop"><div class="t"><span id="cName"></span> · <span dir="ltr" id="cPrice"></span></div><button id="cClose" aria-label="close">✕</button></div>
   <div class="camhint" id="cHint"></div>
-  <div class="cambar"><button id="cMinus">−</button><div class="price" dir="ltr" id="cPrice"></div><button id="cPlus">+</button></div>
+  <div class="cambar">
+    <button id="cMinus" aria-label="smaller">−</button>
+    <button class="snap" id="cSnap" aria-label="photo">📸</button>
+    <button id="cPlus" aria-label="bigger">+</button>
+  </div>
   <div class="camerr" id="cErr"><div id="cErrTxt"></div><button id="cErrBtn"></button></div>
+</div>
+
+<div class="shot" id="shot">
+  <img id="shotImg" alt="">
+  <div class="row"><button class="pri" id="shotShare"></button><a id="shotSave" download="menu.jpg"></a><button id="shotClose">✕</button></div>
 </div>
 
 <script>
@@ -253,23 +283,42 @@ try { lang = localStorage.getItem("menu-lang") || "ar"; } catch(e){}
 if (!LANGS[lang]) lang = "ar";
 const T = {
   ar:{search:"قلب على شي حاجة...", empty:"ما لقينا والو", call:"📞 عيط", wa:"واتساب", wifi:"📶 Wifi:",
-      hint:"<b>✨ جديد:</b> ضغط على الطبسيل اللي فيه <b>📷</b> وشوفو بالكاميرا فوق الطبلة ديالك!",
-      tbl:"📷 فوق الطبلة", go:"📷 شوفو فوق الطبلة", camhint:"👆 حرّكو بصبعك · 🤏 كبّرو بجوج صوابع",
-      noperm:"خاصك تعطي الإذن للكاميرا باش تشوف الطبسيل فوق الطبلة.", nocam:"ما قدرناش نحلّو الكاميرا. حلّ المنيو فـ Google Chrome ولا Safari.", back:"رجوع للمنيو", credits:"التصاور"},
+      hint:"<b>✨ جديد:</b> ضغط على الطبسيل اللي فيه <b>📷</b> ولا <b>🧊 3D</b> وشوفو بالكاميرا فوق الطبلة ديالك!",
+      tbl:"📷 فوق الطبلة", d3:"🧊 3D فوق الطبلة", go:"📷 شوفو فوق الطبلة",
+      camhint:"👆 حرّكو · 🤏 كبّرو ودوّرو بجوج صوابع · 📱 ميّل التيليفون", load:"كيتحمّل الـ 3D...",
+      noperm:"خاصك تعطي الإذن للكاميرا باش تشوف الطبسيل فوق الطبلة.", nocam:"ما قدرناش نحلّو الكاميرا. حلّ المنيو فـ Google Chrome ولا Safari.", back:"رجوع للمنيو",
+      credits:"التصاور", share:"📤 صيفط", save:"💾 سجّل"},
   fr:{search:"Rechercher...", empty:"Aucun résultat", call:"📞 Appeler", wa:"WhatsApp", wifi:"📶 Wifi :",
-      hint:"<b>✨ Nouveau :</b> touchez un plat marqué <b>📷</b> et voyez-le sur votre table avec la caméra !",
-      tbl:"📷 Sur ma table", go:"📷 Voir sur ma table", camhint:"👆 Déplacez avec le doigt · 🤏 Zoomez à deux doigts",
-      noperm:"Autorisez la caméra pour voir le plat sur votre table.", nocam:"Impossible d'ouvrir la caméra. Ouvrez le menu dans Chrome ou Safari.", back:"Retour au menu", credits:"Photos"},
+      hint:"<b>✨ Nouveau :</b> touchez un plat marqué <b>📷</b> ou <b>🧊 3D</b> et voyez-le sur votre table avec la caméra !",
+      tbl:"📷 Sur ma table", d3:"🧊 3D sur ma table", go:"📷 Voir sur ma table",
+      camhint:"👆 Déplacez · 🤏 Zoomez et tournez à deux doigts · 📱 Inclinez le téléphone", load:"Chargement 3D...",
+      noperm:"Autorisez la caméra pour voir le plat sur votre table.", nocam:"Impossible d'ouvrir la caméra. Ouvrez le menu dans Chrome ou Safari.", back:"Retour au menu",
+      credits:"Photos", share:"📤 Partager", save:"💾 Enregistrer"},
   en:{search:"Search...", empty:"No results", call:"📞 Call", wa:"WhatsApp", wifi:"📶 Wifi:",
-      hint:"<b>✨ New:</b> tap a dish marked <b>📷</b> and see it on your table with your camera!",
-      tbl:"📷 On my table", go:"📷 See it on my table", camhint:"👆 Drag to move · 🤏 Pinch to resize",
-      noperm:"Allow camera access to see the dish on your table.", nocam:"Couldn't open the camera. Open the menu in Chrome or Safari.", back:"Back to menu", credits:"Photos"}
+      hint:"<b>✨ New:</b> tap a dish marked <b>📷</b> or <b>🧊 3D</b> and see it on your table with your camera!",
+      tbl:"📷 On my table", d3:"🧊 3D on my table", go:"📷 See it on my table",
+      camhint:"👆 Drag · 🤏 Pinch to resize and rotate · 📱 Tilt your phone", load:"Loading 3D...",
+      noperm:"Allow camera access to see the dish on your table.", nocam:"Couldn't open the camera. Open the menu in Chrome or Safari.", back:"Back to menu",
+      credits:"Photos", share:"📤 Share", save:"💾 Save"}
 };
 const $ = id => document.getElementById(id);
 const L = (o, k) => o[k + "_" + lang] || o[k + "_fr"] || "";
 const nm = it => it[lang] || it.fr;
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 document.documentElement.style.setProperty("--brand", CAFE.color);
+
+/* model-viewer kaytchareja ghir mlli y7taj (bach l'menu ykoun khfif) */
+let mvReady = null;
+function loadMV(){
+  if (!mvReady) mvReady = new Promise((res, rej) => {
+    const s = document.createElement("script");
+    s.type = "module"; s.src = "https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js";
+    s.onload = () => customElements.whenDefined("model-viewer").then(res);
+    s.onerror = rej; document.head.appendChild(s);
+  });
+  return mvReady;
+}
 
 function render(){
   const t = T[lang];
@@ -282,7 +331,7 @@ function render(){
   $("info").innerHTML = "";
   if (CAFE.hours) addChip("🕒 " + CAFE.hours);
   if (CAFE.wifi) addChip(t.wifi + " " + CAFE.wifi);
-  const hasTbl = MENU.some(c => c.items.some(i => i.table));
+  const hasTbl = MENU.some(c => c.items.some(i => i.table || i.model));
   $("hint").style.display = hasTbl ? "" : "none";
   $("hint").innerHTML = t.hint;
   $("q").placeholder = t.search;
@@ -294,10 +343,11 @@ function render(){
     <section id="c${i}">
       <h2>${c.icon} ${esc(L(c,"cat"))}</h2>
       ${c.items.map((it,j)=>{
-        const d = L(it, "d"), tag = it.img ? "button" : "div";
-        return `<${tag} class="item" data-s="${esc((it.ar+" "+it.fr+" "+(it.en||"")).toLowerCase())}" ${it.img?`data-c="${i}" data-j="${j}"`:""}>
-          ${it.img?`<img class="thumb" src="${esc(it.img)}" alt="" loading="lazy">`:""}
-          <div class="txt"><div class="n">${esc(nm(it))}</div>${d?`<div class="d">${esc(d)}</div>`:""}${it.table?`<span class="tbl">${t.tbl}</span>`:""}</div>
+        const d = L(it, "d"), tag = (it.img || it.model) ? "button" : "div";
+        const badge = it.model ? `<span class="tbl d3">${t.d3}</span>` : it.table ? `<span class="tbl">${t.tbl}</span>` : "";
+        return `<${tag} class="item" data-s="${esc((it.ar+" "+it.fr+" "+(it.en||"")).toLowerCase())}" ${tag==="button"?`data-c="${i}" data-j="${j}"`:""}>
+          ${it.img?`<img class="thumb${/\.png$/i.test(it.img)?" png":""}" src="${esc(it.img)}" alt="" loading="lazy">`:""}
+          <div class="txt"><div class="n">${esc(nm(it))}</div>${d?`<div class="d">${esc(d)}</div>`:""}${badge}</div>
           <div class="price" dir="ltr">${it.price} ${CAFE.currency}</div></${tag}>`;
       }).join("")}
     </section>`).join("");
@@ -339,56 +389,141 @@ function spy(){
 let cur = null;
 function openItem(it){
   cur = it;
-  $("mImg").src = it.img;
+  const ph = $("mPhoto");
+  ph.querySelectorAll("img,model-viewer").forEach(e => e.remove());
+  if (it.model) {
+    const mv = document.createElement("model-viewer");
+    mv.setAttribute("src", it.model); mv.setAttribute("alt", nm(it));
+    ["camera-controls","auto-rotate"].forEach(a => mv.setAttribute(a, ""));
+    mv.setAttribute("shadow-intensity", "1"); mv.setAttribute("touch-action", "pan-y");
+    if (it.img) mv.setAttribute("poster", it.img);
+    ph.prepend(mv); loadMV();
+  } else {
+    const im = document.createElement("img"); im.src = it.img; im.alt = ""; ph.prepend(im);
+  }
   $("mName").textContent = nm(it);
   $("mPrice").textContent = it.price + " " + CAFE.currency;
   $("mDesc").textContent = L(it, "d");
   $("go").textContent = T[lang].go;
-  $("go").style.display = it.table ? "" : "none";
+  $("go").style.display = (it.table || it.model) ? "" : "none";
   $("modal").classList.add("open");
   document.body.classList.add("lock");
 }
-function closeItem(){ $("modal").classList.remove("open"); document.body.classList.remove("lock"); }
-
-/* ---- camera: l'tswira fo9 l'tbla ---- */
-let stream = null;
-const st = { x:0, y:0, s:1, w:0, h:0, tilt:0 };
-function place(){
-  const tr = `translate(${st.x - st.w/2}px, ${st.y - st.h/2}px) scale(${st.s})`;
-  const tilt = st.tilt ? ` perspective(${st.w*2.2}px) rotateX(${st.tilt}deg)` : "";
-  $("dish").style.transform = tr + tilt;
-  $("shadow").style.transform = `translate(${st.x - st.w/2}px, ${st.y - st.h/2 + st.h*0.10*st.s}px) scale(${st.s*1.04}, ${st.s*(st.tilt?0.62:0.95)})`;
+function closeItem(){
+  $("modal").classList.remove("open"); document.body.classList.remove("lock");
+  $("mPhoto").querySelectorAll("model-viewer").forEach(e => e.remove());
 }
-function layoutDish(it){
+
+/* ================= CAMERA ================= */
+let stream = null, camItem = null, mv3 = null;
+const st = { x:0, y:0, s:1, rot:0, w:0, h:0 };
+const sens = { beta: 55, have: false };   // mayl dyal t-tilifon (0 = mstwi, 90 = wa9f)
+let light = 1;                             // dw dyal l'bit (kayt9as mn l'camera)
+
+function tiltDeg(){
+  const T0 = camItem && camItem.table; if (!T0) return 0;
+  return T0.top ? clamp(sens.beta, 0, 72) : clamp(sens.beta - 45, 0, 40);
+}
+function place(){
+  const w = st.w, h = st.h, base = `translate(${st.x - w/2}px, ${st.y - h/2}px) scale(${st.s})`;
+  if (camItem && camItem.model) {
+    $("m3d").style.transform = base;
+    if (mv3) mv3.cameraOrbit = `${-st.rot}deg ${clamp(sens.beta, 10, 82)}deg auto`;
+    return;
+  }
+  const persp = ` perspective(${w*2.4}px) rotateX(${tiltDeg()}deg) rotateZ(${st.rot}deg)`;
+  $("dish").style.transform = base + persp;
+  $("shadow").style.transform = base + persp + ` translateY(${h*0.07}px) scale(1.07)`;
+}
+function applyLight(){
+  const f = light;
+  $("dish").style.filter = `brightness(${f.toFixed(2)}) contrast(${(0.92 + 0.08*f).toFixed(2)}) saturate(${(0.85 + 0.15*f).toFixed(2)})`;
+  $("shadow").style.opacity = clamp(0.55 + 0.35*f, 0.5, 0.95).toFixed(2);
+  if (mv3) mv3.exposure = clamp(f, 0.35, 1.25).toFixed(2);
+}
+/* n9isu d-dw dyal l'bit kol 400ms */
+const lc = document.createElement("canvas"); lc.width = lc.height = 24;
+const lctx = lc.getContext("2d", { willReadFrequently: true });
+let lightTimer = null;
+function measureLight(){
+  const v = $("vid"); if (!v.videoWidth) return;
+  try {
+    lctx.drawImage(v, 0, 0, 24, 24);
+    const d = lctx.getImageData(0, 0, 24, 24).data; let sum = 0;
+    for (let i = 0; i < d.length; i += 4) sum += 0.2126*d[i] + 0.7152*d[i+1] + 0.0722*d[i+2];
+    const lum = sum / (d.length/4);                     // 0..255
+    const target = clamp(0.38 + lum/190, 0.42, 1.12);
+    light += (target - light) * 0.35; applyLight();
+  } catch(e) {}
+}
+function onOrient(e){
+  if (e.beta == null) return;
+  sens.have = true;
+  sens.beta += (clamp(e.beta, 0, 90) - sens.beta) * 0.25;
+  place();
+}
+
+function layoutPhoto(it){
   const T0 = it.table, im = $("dImg");
   const iw = im.naturalWidth || 1000, ih = im.naturalHeight || 1000;
-  const bw = 2*T0.rx*iw, bh = 2*T0.ry*ih;               // ellipse dyal t-tbsil f tswira
-  const W = Math.min(innerWidth*0.78, 460), H = W * bh / bw;
-  const k = W / bw;                                     // pixels f l'écran / pixels f tswira
-  st.w = W; st.h = H; st.tilt = T0.tilt || 0;
+  const bw = 2*T0.rx*iw, bh = 2*T0.ry*ih;
+  const W = Math.min(innerWidth*0.8, 470), H = W * bh / bw, k = W / bw;
+  st.w = W; st.h = H;
   for (const el of [$("dish"), $("shadow")]) { el.style.width = W+"px"; el.style.height = H+"px"; }
   im.style.width = iw*k + "px"; im.style.height = ih*k + "px";
   im.style.left = -(T0.cx - T0.rx)*iw*k + "px"; im.style.top = -(T0.cy - T0.ry)*ih*k + "px";
-  st.x = innerWidth/2; st.y = innerHeight*0.6; st.s = 1;
   place();
 }
+function layout3d(){
+  const S = Math.min(innerWidth*0.95, 520);
+  st.w = st.h = S; $("m3d").style.width = $("m3d").style.height = S + "px";
+  place();
+}
+
 async function openCam(){
   const it = cur, t = T[lang];
+  /* iPhone kaytlb l'idn dyal l'gyroscope f nefs l'click */
+  try { if (window.DeviceOrientationEvent && DeviceOrientationEvent.requestPermission) DeviceOrientationEvent.requestPermission().catch(()=>{}); } catch(e){}
   closeItem();
+  camItem = it;
+  st.x = innerWidth/2; st.y = innerHeight*0.58; st.s = 1; st.rot = 0; light = 1;
   $("cam").classList.add("open"); document.body.classList.add("lock");
   $("cName").textContent = nm(it);
   $("cPrice").textContent = it.price + " " + CAFE.currency;
   $("cHint").textContent = t.camhint; $("cHint").style.opacity = 1;
-  setTimeout(()=>{ $("cHint").style.opacity = 0; }, 4500);
+  setTimeout(()=>{ $("cHint").style.opacity = 0; }, 5000);
   $("cErr").classList.remove("show");
-  $("dImg").onload = () => layoutDish(it);
-  $("dImg").src = it.img;
-  if ($("dImg").complete) layoutDish(it);
+  $("dish").style.display = $("shadow").style.display = it.model ? "none" : "";
+  $("m3d").style.display = it.model ? "" : "none";
+  $("m3d").innerHTML = ""; mv3 = null;
+
+  if (it.model) {
+    $("load3d").textContent = t.load; $("load3d").style.display = "block";
+    layout3d();
+    loadMV().then(() => {
+      if (camItem !== it) return;
+      mv3 = document.createElement("model-viewer");
+      mv3.setAttribute("src", it.model); mv3.setAttribute("alt", nm(it));
+      mv3.setAttribute("shadow-intensity", "1.3"); mv3.setAttribute("shadow-softness", "0.6");
+      mv3.setAttribute("interaction-prompt", "none"); mv3.setAttribute("disable-zoom", "");
+      mv3.setAttribute("interpolation-decay", "80"); mv3.setAttribute("environment-image", "neutral");
+      mv3.addEventListener("load", () => { $("load3d").style.display = "none"; });
+      $("m3d").appendChild(mv3); place(); applyLight();
+    }).catch(() => { $("load3d").textContent = t.nocam; });
+  } else {
+    $("dImg").onload = () => layoutPhoto(it);
+    $("dImg").src = it.img;
+    if ($("dImg").complete && $("dImg").naturalWidth) layoutPhoto(it);
+  }
+  addEventListener("deviceorientation", onOrient);
+  applyLight();
+
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return camError(t.nocam);
   try {
     stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" }, width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: false });
     $("vid").srcObject = stream;
     await $("vid").play().catch(()=>{});
+    clearInterval(lightTimer); lightTimer = setInterval(measureLight, 400);
   } catch (e) {
     camError(e && (e.name === "NotAllowedError" || e.name === "SecurityError") ? t.noperm : t.nocam);
   }
@@ -399,16 +534,23 @@ function camError(msg){
   $("cErr").classList.add("show");
 }
 function closeCam(){
+  clearInterval(lightTimer);
+  removeEventListener("deviceorientation", onOrient);
   if (stream) { stream.getTracks().forEach(tr => tr.stop()); stream = null; }
-  $("vid").srcObject = null;
+  $("vid").srcObject = null; $("m3d").innerHTML = ""; mv3 = null; camItem = null;
   $("cam").classList.remove("open"); document.body.classList.remove("lock");
 }
-/* gestes: sb3 wa7ed = 7errek, jouj sbo3a = kbber/sghhar */
+
+/* gestes: sb3 wa7ed = 7errek · jouj sbo3a = kbber o dowwer */
 const pts = new Map(); let g0 = null;
 function gStart(){
   const p = [...pts.values()];
-  g0 = { x: st.x, y: st.y, s: st.s, p };
-  if (p.length === 2) g0.d = Math.hypot(p[0].x-p[1].x, p[0].y-p[1].y), g0.c = {x:(p[0].x+p[1].x)/2, y:(p[0].y+p[1].y)/2};
+  g0 = { x: st.x, y: st.y, s: st.s, rot: st.rot, p };
+  if (p.length >= 2) {
+    g0.d = Math.hypot(p[0].x-p[1].x, p[0].y-p[1].y);
+    g0.a = Math.atan2(p[1].y-p[0].y, p[1].x-p[0].x);
+    g0.c = {x:(p[0].x+p[1].x)/2, y:(p[0].y+p[1].y)/2};
+  }
 }
 $("cam").addEventListener("pointerdown", e => {
   if (e.target.closest("button")) return;
@@ -421,19 +563,71 @@ $("cam").addEventListener("pointermove", e => {
   const p = [...pts.values()];
   if (p.length === 1 && g0.p.length === 1) { st.x = g0.x + p[0].x - g0.p[0].x; st.y = g0.y + p[0].y - g0.p[0].y; }
   else if (p.length >= 2 && g0.d) {
-    const d = Math.hypot(p[0].x-p[1].x, p[0].y-p[1].y), c = {x:(p[0].x+p[1].x)/2, y:(p[0].y+p[1].y)/2};
-    st.s = Math.min(3, Math.max(0.3, g0.s * d / g0.d));
+    const d = Math.hypot(p[0].x-p[1].x, p[0].y-p[1].y), a = Math.atan2(p[1].y-p[0].y, p[1].x-p[0].x);
+    const c = {x:(p[0].x+p[1].x)/2, y:(p[0].y+p[1].y)/2};
+    st.s = clamp(g0.s * d / g0.d, 0.3, 3);
+    st.rot = g0.rot + (a - g0.a) * 180 / Math.PI;
     st.x = g0.x + c.x - g0.c.x; st.y = g0.y + c.y - g0.c.y;
   }
   place();
 });
 for (const ev of ["pointerup","pointercancel"]) $("cam").addEventListener(ev, e => { pts.delete(e.pointerId); gStart(); });
-$("cam").addEventListener("wheel", e => { e.preventDefault(); st.s = Math.min(3, Math.max(0.3, st.s * (e.deltaY < 0 ? 1.08 : 0.92))); place(); }, {passive:false});
-$("cPlus").onclick = () => { st.s = Math.min(3, st.s*1.15); place(); };
-$("cMinus").onclick = () => { st.s = Math.max(0.3, st.s/1.15); place(); };
+$("cam").addEventListener("wheel", e => { e.preventDefault(); st.s = clamp(st.s * (e.deltaY < 0 ? 1.08 : 0.92), 0.3, 3); place(); }, {passive:false});
+$("cPlus").onclick = () => { st.s = clamp(st.s*1.15, 0.3, 3); place(); };
+$("cMinus").onclick = () => { st.s = clamp(st.s/1.15, 0.3, 3); place(); };
 $("cClose").onclick = closeCam;
 $("cErrBtn").onclick = closeCam;
-addEventListener("resize", () => { if ($("cam").classList.contains("open") && cur) layoutDish(cur); });
+addEventListener("resize", () => {
+  if (!$("cam").classList.contains("open") || !camItem) return;
+  camItem.model ? layout3d() : layoutPhoto(camItem);
+});
+
+/* ---- 📸 tswira: camera + t-tbsil ---- */
+let shotBlob = null;
+async function snap(){
+  const v = $("vid"), dpr = Math.min(devicePixelRatio || 1, 2);
+  const W = innerWidth, H = innerHeight;
+  const c = document.createElement("canvas"); c.width = W*dpr; c.height = H*dpr;
+  const g = c.getContext("2d"); g.scale(dpr, dpr);
+  g.fillStyle = "#000"; g.fillRect(0, 0, W, H);
+  if (v.videoWidth) {                                   // nefs l'cadrage dyal object-fit: cover
+    const s = Math.max(W / v.videoWidth, H / v.videoHeight), vw = v.videoWidth*s, vh = v.videoHeight*s;
+    g.drawImage(v, (W-vw)/2, (H-vh)/2, vw, vh);
+  }
+  if (camItem && camItem.model && mv3) {
+    const r = $("m3d").getBoundingClientRect();
+    try { const im = new Image(); im.src = mv3.toDataURL("image/png"); await im.decode(); g.drawImage(im, r.left, r.top, r.width, r.height); } catch(e){}
+  } else if (camItem && camItem.table) {
+    const r = $("dish").getBoundingClientRect(), im = $("dImg"), T0 = camItem.table;
+    const cx = r.left + r.width/2, cy = r.top + r.height/2;
+    g.save(); g.filter = "blur(8px)"; g.globalAlpha = 0.55;
+    g.beginPath(); g.ellipse(cx, cy + r.height*0.06, r.width*0.53, r.height*0.53, 0, 0, Math.PI*2);
+    g.fillStyle = "#000"; g.fill(); g.restore();
+    g.save(); g.filter = $("dish").style.filter || "none";
+    g.beginPath(); g.ellipse(cx, cy, r.width/2, r.height/2, 0, 0, Math.PI*2); g.clip();
+    const iw = im.naturalWidth, ih = im.naturalHeight;
+    g.drawImage(im, (T0.cx - T0.rx)*iw, (T0.cy - T0.ry)*ih, 2*T0.rx*iw, 2*T0.ry*ih, r.left, r.top, r.width, r.height);
+    g.restore();
+  }
+  g.font = "bold 18px Segoe UI, Tahoma, sans-serif"; g.fillStyle = "#fff"; g.textAlign = "center";
+  g.shadowColor = "#000"; g.shadowBlur = 6;
+  g.direction = lang === "ar" ? "rtl" : "ltr";
+  g.fillText(nm(camItem || {fr:""}), W/2, H - 46);
+  g.direction = "ltr"; g.font = "15px Segoe UI, Tahoma, sans-serif";
+  g.fillText(`${CAFE.name}  ·  ${(camItem||{}).price || ""} ${CAFE.currency}`, W/2, H - 22);
+  const url = c.toDataURL("image/jpeg", 0.9);
+  shotBlob = await (await fetch(url)).blob();
+  $("shotImg").src = url; $("shotSave").href = url;
+  $("shotShare").textContent = T[lang].share; $("shotSave").textContent = T[lang].save;
+  const f = new File([shotBlob], "menu.jpg", { type: "image/jpeg" });
+  $("shotShare").style.display = (navigator.canShare && navigator.canShare({ files: [f] })) ? "" : "none";
+  $("shot").classList.add("open");
+}
+$("cSnap").onclick = () => { snap().catch(()=>{}); };
+$("shotClose").onclick = () => $("shot").classList.remove("open");
+$("shotShare").onclick = async () => {
+  try { await navigator.share({ files: [new File([shotBlob], "menu.jpg", { type: "image/jpeg" })], title: CAFE.name }); } catch(e){}
+};
 
 $("lang").onclick = e => {
   const l = e.target.dataset.l; if (!l) return;
@@ -447,7 +641,7 @@ $("menu").onclick = e => {
 $("go").onclick = openCam;
 $("close").onclick = closeItem;
 $("modal").onclick = e => { if (e.target === $("modal")) closeItem(); };
-addEventListener("keydown", e => { if (e.key === "Escape") { closeCam(); closeItem(); } });
+addEventListener("keydown", e => { if (e.key === "Escape") { $("shot").classList.remove("open"); closeCam(); closeItem(); } });
 $("q").oninput = filter;
 addEventListener("scroll", spy, {passive:true});
 render();
